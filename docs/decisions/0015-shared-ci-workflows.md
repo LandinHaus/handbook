@@ -1,0 +1,38 @@
+# 0015 Shared CI workflows
+
+## Status
+
+Accepted.
+
+## Context
+
+Many repositories need the same gates, scanning and publishing. Copies of the same workflow drift apart. A shared workflow that changes under its callers is a supply-chain risk.
+
+## Decision
+
+- One public repository, [LandinHaus/workflows](https://github.com/LandinHaus/workflows), holds the shared reusable workflows and the caller templates.
+- Callers pin each workflow by full commit SHA from an immutable release, with the version as a comment.
+- Dependabot opens pin updates after a 3-day cooldown.
+- Each repository has one required check, `check`. See [CI](../ci.md).
+- release-please opens one release pull request through a GitHub App token. npm packages publish through trusted publishing with provenance, with no token.
+- CodeQL runs in advanced setup. Dependency review fails on high severity and on a license outside the allow-list.
+- The allow-list holds permissive licenses plus MPL-2.0 and LGPL. A repository adds GPL or AGPL only on purpose.
+- Only the owner changes workflow files. Agent tokens carry no workflow permission.
+- One exception: Dependabot pin updates of the shared workflows merge through auto-merge once `check` is green. Nobody else reviews them.
+
+## Consequences
+
+- A CI fix is made once and reaches every caller as a pin update.
+- A compromised release reaches every caller after the cooldown. Immutable releases, SHA pins, zizmor and owner-only workflow changes limit that risk.
+
+## Rejected
+
+- Tag or branch pins: tags move.
+- Copied templates kept in sync by hand: they drift.
+- Shared workflows in a personal account: a renamed account breaks every caller.
+- Renovate: an AGPL app with write access to every repository.
+- A hosted code-quality scan as a gate: fork pull requests skip it and count as passed. It also needs a SaaS secret and overlaps CodeQL.
+- Changesets: it works from changeset files, not from Conventional Commits.
+- semantic-release: no release pull request to hold a release.
+- CodeQL default setup: no manual build for compiled languages.
+- A permissive-only allow-list: it blocks MPL-2.0 and LGPL dependencies such as axe-core and sharp.
