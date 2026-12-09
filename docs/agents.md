@@ -68,7 +68,7 @@ Agents prepare these but never do them:
 - spending money and legal choices;
 - publishing and deleting;
 - repository settings, rulesets, secrets and access;
-- workflow files, except the Dependabot pin updates named under [Merging](#merging);
+- merging a change to workflow files, except the Dependabot pin updates named under [Merging](#merging);
 - accepting a security risk.
 
 ## Working rules

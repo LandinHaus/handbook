@@ -18,13 +18,13 @@ Many repositories need the same gates, scanning and publishing. Copies of the sa
 - release-please opens one release pull request through a GitHub App token. npm packages publish through trusted publishing with provenance, with no token.
 - CodeQL runs in advanced setup. Dependency review fails on high severity and on a license outside the allow-list.
 - The allow-list holds permissive licenses plus MPL-2.0 and LGPL. A repository adds GPL or AGPL only on purpose.
-- Only the owner changes workflow files. Agent tokens carry no workflow permission.
+- Agents change workflow files only in a pull request. Every such pull request waits for the owner's merge.
 - One exception: Dependabot pin updates of the shared workflows merge through auto-merge once `check` is green. Nobody else reviews them.
 
 ## Consequences
 
 - A CI fix is made once and reaches every caller as a pin update.
-- A compromised release reaches every caller after the cooldown. Immutable releases, SHA pins, zizmor and owner-only workflow changes limit that risk.
+- A compromised release reaches every caller after the cooldown. Immutable releases, SHA pins, zizmor and the owner's merge of every workflow change limit that risk.
 
 ## Rejected
 
