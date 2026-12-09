@@ -1,6 +1,6 @@
 # Testing
 
-Few tests, each one earning its place, plus coverage floors that only rise. Tools: [0011](decisions/0011-vitest-playwright-axe.md).
+Few tests, each one earning its place, plus fixed coverage floors. Tools: [0011](decisions/0011-vitest-playwright-axe.md).
 
 ## When to add a test
 
@@ -15,9 +15,10 @@ Few tests, each one earning its place, plus coverage floors that only rise. Tool
 
 ## Coverage
 
-- Each package has a coverage floor. A change that drops below it fails.
-- The floor ratchets: it rises with coverage and never falls.
-- Changed lines have their own floor. The default is 80%. Each repository confirms or sets its value.
+- Each package has a coverage floor: 80% of lines, statements and functions, 70% of branches. A change that drops below it fails.
+- A package measured below that keeps its current floor until its coverage reaches it.
+- Floors are fixed, not set to the measured value: coverage differs between machines and CI runs, and a floor at the measured value fails builds that lost nothing.
+- Changed lines have their own floor of 80%.
 - The test runner measures coverage itself. No hosted coverage service.
 - Mutation testing measures test strength weekly, on core modules, never on a pull request.
 
