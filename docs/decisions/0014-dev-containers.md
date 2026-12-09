@@ -6,11 +6,12 @@ Accepted.
 
 ## Context
 
-Contributors and unattended agents need the same toolchain, and agents need a boundary around what they run. A container image that changes under a tag breaks that sameness. Host credentials inside a container widen what a mistake can reach.
+Contributors and unattended agents need the same toolchain, and agents need a boundary around what they run (see [0017](0017-agent-worker-isolation.md)). A container image that changes under a tag breaks that sameness. Host credentials inside a container widen what a mistake can reach.
 
 ## Decision
 
-- A repository that needs a toolchain beyond Node.js ships `.devcontainer/devcontainer.json`.
+- Every repository ships `.devcontainer/devcontainer.json`.
+- Podman runs the containers: rootless, with no daemon, and with no Docker Desktop license.
 - The config works with Podman. It maps the host user into the container with `--userns=keep-id`.
 - Base images are pinned by digest. CLIs and tools inside are pinned to exact versions.
 - Commands run as a non-root user.
@@ -24,11 +25,13 @@ Contributors and unattended agents need the same toolchain, and agents need a bo
 
 ## Consequences
 
+- A repository with only text still ships a container, so every repository starts the same way.
 - A tool bump changes the image tag and digest together, by hand where Dependabot cannot see it.
 - After a change to the image or its creation settings, the container is rebuilt, not reused.
 - A branch cannot try a new container config through an agent; a person tests it first.
 
 ## Rejected
 
+- Docker: a daemon that runs as root, and Docker Desktop needs a license.
 - Floating image tags: a tag can move, so two builds of one commit can differ.
 - Core dumps on: one crash can fill the disk.

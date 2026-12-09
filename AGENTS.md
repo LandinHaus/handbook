@@ -33,8 +33,9 @@ This repository is public. Every sentence follows these rules:
 - Write the reasoning in your own words. Never copy text from private notes.
 - Never name a private repository, its paths, issues or decision ids. Public repositories of CedarLoom, RangeFoundry, LandinHaus and filamend can be named and linked.
 - Never name people, accounts, hosts, IP addresses, internal URLs, money, unreleased products or security weaknesses.
-- No history: no "previously", no dates of changes, no tracker references. State what holds and why.
-- A repository that differs from a decision goes to [docs/open-questions.md](docs/open-questions.md), stated as a fact without blame.
+- No history: no "previously", no dates of changes. State what holds and why.
+- Tracker references appear only in [docs/open-questions.md](docs/open-questions.md), one issue link per open row.
+- A repository that differs from a decision goes to [docs/open-questions.md](docs/open-questions.md), stated as a fact without blame, with a link to its tracking issue.
 
 ## Style
 

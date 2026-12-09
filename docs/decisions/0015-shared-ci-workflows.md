@@ -10,7 +10,8 @@ Many repositories need the same gates, scanning and publishing. Copies of the sa
 
 ## Decision
 
-- One public repository, [LandinHaus/workflows](https://github.com/LandinHaus/workflows), holds the shared reusable workflows and the caller templates.
+- One public repository, [LandinHaus/workflows](https://github.com/LandinHaus/workflows), holds every reusable workflow that other organizations can use, and the caller templates.
+- A workflow that serves one organization only stays in that organization's `.github` repository.
 - Callers pin each workflow by full commit SHA from an immutable release, with the version as a comment.
 - Dependabot opens pin updates after a 3-day cooldown.
 - Each repository has one required check, `check`. See [CI](../ci.md).
@@ -29,6 +30,7 @@ Many repositories need the same gates, scanning and publishing. Copies of the sa
 
 - Tag or branch pins: tags move.
 - Copied templates kept in sync by hand: they drift.
+- Each organization's `.github` repository hosting its own copy of a general workflow: the copies drift apart.
 - Shared workflows in a personal account: a renamed account breaks every caller.
 - Renovate: an AGPL app with write access to every repository.
 - A hosted code-quality scan as a gate: fork pull requests skip it and count as passed. It also needs a SaaS secret and overlaps CodeQL.

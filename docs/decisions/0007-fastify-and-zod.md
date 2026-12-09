@@ -10,6 +10,7 @@ Servers expose JSON over HTTP to web apps and other clients. The contract must b
 
 ## Decision
 
+- APIs are REST with OpenAPI. GraphQL appears only as a client of GitHub's API.
 - Fastify serves every HTTP API.
 - `fastify-type-provider-zod` types routes from zod schemas. `@fastify/swagger` publishes OpenAPI 3.1, and Scalar renders the reference.
 - zod is the only schema library. Each contract has one strict schema in a framework-free package.
@@ -28,6 +29,7 @@ Servers expose JSON over HTTP to web apps and other clients. The contract must b
 
 - Hono: a second OpenAPI converter beside the zod type provider.
 - NestJS: DTO classes and decorators sit between the schema and the contract.
+- A GraphQL server: oasdiff, Schemathesis and the generated client all work from an OpenAPI document.
 - tRPC: a TypeScript-only contract that oasdiff and Schemathesis cannot check.
 - oRPC: a second contract layer, and a younger project.
 - `node:http` with an own router: untyped routes and no OpenAPI.

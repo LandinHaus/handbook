@@ -10,6 +10,7 @@ CAD, simulation and data repositories use Python. Strict typing and simplicity l
 
 ## Decision
 
+- uv manages every Python project. It commits `uv.lock`, and CI installs with `uv sync --locked`.
 - ruff lints and formats. It selects `ALL` minus an ignore list, with one reason per ignored rule.
 - Complexity limits are set explicitly: C901 10, PLR0911 6, PLR0912 12, PLR0913 5, PLR0915 50, PLR0917 5.
 - Preview rules join only by exact code.
@@ -24,5 +25,6 @@ CAD, simulation and data repositories use Python. Strict typing and simplicity l
 
 ## Rejected
 
+- pip with pip-compile or `uv pip compile` lockfiles: one lock per requirements file, kept in step by hand, and a second tool beside uv.
 - basedpyright `standard` with a baseline: it tolerates existing errors.
 - mypy strict: slower, and it has no baseline tool.

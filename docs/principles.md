@@ -54,6 +54,6 @@ A few lines of own code beat a new dependency.
 
 ## Isolation
 
-- Unattended agents run only in an isolated environment that can be restored, such as a dev container.
+- Unattended agents run only in a container or VM that can be restored. That environment is the boundary (see [0017](decisions/0017-agent-worker-isolation.md)).
 - Their tokens carry the fewest rights that work, so a leak is cheap to rotate.
 - Server-side rules bind what a token can do. Client-side deny lists are a second layer, not the boundary.

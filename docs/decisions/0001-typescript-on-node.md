@@ -12,7 +12,8 @@ The logic packages, servers, CLIs and web apps share one language. One maintaine
 
 - TypeScript strict is the only language for JavaScript-platform code. Sources are ESM only.
 - The base `tsconfig` adds `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `verbatimModuleSyntax` and `erasableSyntaxOnly`.
-- Node.js runs the current LTS line only: `engines.node >=26`.
+- Everything builds, tests and runs on the newest Node.js LTS line, now 26.
+- Published packages state their supported range in `engines.node`: `>=26`.
 - Node strips types in development and tests. Published packages ship `tsc` output.
 - Each library builds with plain `tsc`. Logic packages set `isolatedDeclarations`.
 - Published packages pass publint and Are The Types Wrong, and commit an API Extractor report.

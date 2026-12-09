@@ -10,9 +10,10 @@ Logic packages, UI components, Web Workers and whole pages need tests. Component
 
 ## Decision
 
-- Vitest is the one test runner, with two projects.
+- Vitest is the one test runner, scripts and docs sites included, with two projects.
   - `node` runs logic packages and a server-render test of every base component.
   - `browser` runs component tests in Chromium through Playwright.
+- Vitest is a dev dependency. A package that ships no dependencies keeps shipping none.
 - Logic packages add fast-check property tests.
 - Coverage comes from Vitest's v8 provider. Floors follow [Testing](../testing.md#coverage).
 - StrykerJS runs weekly on core modules, never on a pull request.

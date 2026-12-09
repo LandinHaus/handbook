@@ -10,12 +10,13 @@ Monorepos hold many packages. They need one version per dependency, a build orde
 
 ## Decision
 
-- pnpm workspaces manage every JavaScript monorepo.
+- pnpm manages every JavaScript repository, docs sites included. Monorepos use pnpm workspaces.
 - Catalogs hold each shared dependency version once, with `catalogMode: strict`.
 - Peer dependencies are strict.
 - CI installs with `--frozen-lockfile --ignore-scripts`.
 - `minimumReleaseAge: 4320` holds back any release younger than 3 days. Dependabot uses the same cooldown (see [CI](../ci.md)).
-- The pnpm version is pinned exactly in the dev container and in CI.
+- `packageManager` in the root `package.json` pins the exact pnpm version. It is the single source, and CI reads it.
+- A separate installer lock, such as one for the dev container, pins the same version.
 - pnpm's own recursive run is the task runner. Every package uses the same script names: `build`, `typecheck`, `lint`, `test`.
 - Pull requests run only changed packages and their dependents: `pnpm --filter "...[origin/main]"`.
 
@@ -27,6 +28,8 @@ Monorepos hold many packages. They need one version per dependency, a build orde
 
 ## Rejected
 
+- npm for single packages and docs sites: a second package manager and lockfile format, with no catalogs.
+- A pnpm version set only in CI: local installs and the dev container drift from it.
 - npm workspaces: hoisting, no topological run order, version alignment by hand, no changed-since filter.
 - Bun: a second runtime beside Node.
 - Turborepo: a cache hit with an undeclared input can hide a failing test.
