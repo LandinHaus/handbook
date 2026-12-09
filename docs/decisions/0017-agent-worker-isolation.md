@@ -11,7 +11,7 @@ Unattended agent workers run code, install packages and push branches with no pe
 ## Decision
 
 - Unattended agent workers run only inside a container or VM. That environment is the isolation boundary.
-- No OS-level sandbox runs inside it. Agent hosts run there with their own sandbox off.
+- No OS-level sandbox is required inside it. An agent host's own sandbox may stay on there, such as the workspace sandbox of Codex `auto` mode.
 - The environment follows [0014](0014-dev-containers.md): only the project mounted, no host credentials, a non-root user.
 - Tokens inside reach only the repositories the work needs. Server-side rules bind them (see [Principles](../principles.md#isolation)).
 
@@ -23,5 +23,5 @@ Unattended agent workers run code, install packages and push branches with no pe
 
 ## Rejected
 
-- An OS-level sandbox inside the container: it needs extra privileges or a weaker nested mode there, and it blocks git writes in linked worktrees.
+- A required OS-level sandbox inside the container: it needs extra privileges or a weaker nested mode there, and it blocks git writes in linked worktrees.
 - An OS-level sandbox on the host instead of a container: the host's home and credentials stay one rule away from the worker.
