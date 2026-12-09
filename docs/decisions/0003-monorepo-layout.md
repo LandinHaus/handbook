@@ -12,6 +12,7 @@ One maintainer changes schemas, logic, data and UI together. With one repository
 
 - Each product's software lives in one monorepo.
 - Repositories split by toolchain, not by library. Hardware and firmware with their own toolchains get their own repository.
+- A hardware repository keeps `cad/` and `firmware/` at its top level, beside the software that serves that hardware.
 - A generic tool with outside consumers keeps its own repository and is consumed by version.
 - Inside a monorepo: pure logic packages at the bottom, a use-case layer above them, thin web, API and CLI apps on top.
 - Packages start coarse. A package splits only when a second consumer needs part of it on its own release cycle.
@@ -22,6 +23,7 @@ One maintainer changes schemas, logic, data and UI together. With one repository
 
 - A schema change and its callers merge in one pull request.
 - The repository needs an affected-areas plan and one aggregate required check.
+- Each toolchain of a hardware repository owns one top-level folder, so its CI job filters by path.
 - A vendored copy is refreshed together with its recorded commit, never edited by hand.
 
 ## Rejected

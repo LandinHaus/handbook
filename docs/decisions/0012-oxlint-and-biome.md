@@ -11,7 +11,8 @@ The linter must run type-aware rules on the current TypeScript. The formatter mu
 ## Decision
 
 - Oxlint with `oxlint-tsgolint` is the linter. Type-aware rules are errors.
-- Biome is the formatter for every file type it supports. Its linter stays off.
+- Biome is the formatter for every file type it supports, with a line width of 120.
+- Biome lints only CSS and JSON, which Oxlint does not cover.
 - Simplicity limits are errors from the first commit, with no suppression file:
   - `complexity` 10 (McCabe, after NIST SP 500-235)
   - `max-depth` 3
@@ -25,13 +26,15 @@ The linter must run type-aware rules on the current TypeScript. The formatter mu
 
 ## Consequences
 
+- One line width in every repository, so a file moved between repositories keeps its format.
 - Biome flattens nested Markdown front matter, so a repository with such files excludes `.md` and `.mdx` from formatting.
 - A rule in a nursery group joins once it is stable.
 
 ## Rejected
 
 - typescript-eslint: when evaluated, its peer range did not cover the TypeScript in use.
-- Biome as linter: when evaluated, its type-aware promise rules sat in the nursery group.
+- Line width 100: long type signatures and schema chains wrap into more lines.
+- Biome as TypeScript linter: when evaluated, its type-aware promise rules sat in the nursery group.
 - Prettier: a second formatter beside Biome.
 - oxfmt: not yet 1.0.
 - eslint-plugin-sonarjs through Oxlint plugins: alpha, no typed rules, source-available license.
