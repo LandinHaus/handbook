@@ -26,6 +26,7 @@ One choice per concern. Each row links the decision that gives the reasons and t
 | Dev containers | In every repository; Podman, digest-pinned, no host credentials | [0014](decisions/0014-dev-containers.md) |
 | Agent isolation | The container or VM is the boundary; no OS-level sandbox inside it | [0017](decisions/0017-agent-worker-isolation.md) |
 | CI | Shared workflows from LandinHaus/workflows, one required check; workflows for one organization stay in its `.github` | [0015](decisions/0015-shared-ci-workflows.md) |
+| CI operating systems | Linux on every pull request; macOS and Windows on the release pull request, or weekly where a repository has none | [0018](decisions/0018-other-operating-systems-in-ci.md) |
 | Docs sites | Docusaurus | [0016](decisions/0016-docusaurus.md) |
 
 Testing practice: [Testing](testing.md). CI practice: [CI](ci.md).
