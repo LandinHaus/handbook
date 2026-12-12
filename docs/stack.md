@@ -5,7 +5,7 @@ One choice per concern. Each row links the decision that gives the reasons and t
 | Concern | Choice | Decision |
 |---|---|---|
 | Language and runtime | TypeScript strict, ESM only, on the newest Node.js LTS line (`engines.node >=26`) | [0001](decisions/0001-typescript-on-node.md) |
-| Package manager | pnpm in every JavaScript repository, pinned in `packageManager`; workspaces with catalogs, strict peers and a 3-day release cooldown | [0002](decisions/0002-pnpm-workspaces.md) |
+| Package manager | pnpm in every JavaScript repository except a zero-build one, which uses npm; pinned in `packageManager`; workspaces with catalogs, strict peers and a 3-day release cooldown | [0002](decisions/0002-pnpm-workspaces.md), [0019](decisions/0019-zero-build-repositories.md) |
 | Repository layout | One monorepo per product, split by toolchain; coarse packages | [0003](decisions/0003-monorepo-layout.md) |
 | Build | Vite for apps; plain `tsc` per library package | [0001](decisions/0001-typescript-on-node.md), [0004](decisions/0004-tanstack-router-and-start.md) |
 | Router and app framework | TanStack Router with TanStack Start | [0004](decisions/0004-tanstack-router-and-start.md) |
@@ -17,13 +17,13 @@ One choice per concern. Each row links the decision that gives the reasons and t
 | Validation and contracts | zod, one schema per contract | [0007](decisions/0007-fastify-and-zod.md) |
 | File and data formats | Integer format version; readers refuse a version they do not read | [0009](decisions/0009-versioned-formats.md) |
 | User data in web apps | Local-first: on the device, export file as backup | [0010](decisions/0010-local-first-web.md) |
-| Unit tests | Vitest with node and browser projects | [0011](decisions/0011-vitest-playwright-axe.md) |
+| Unit tests | Vitest with node and browser projects; `node:test` in a zero-build repository | [0011](decisions/0011-vitest-playwright-axe.md), [0019](decisions/0019-zero-build-repositories.md) |
 | End-to-end tests | Playwright | [0011](decisions/0011-vitest-playwright-axe.md) |
 | Accessibility checks | axe-core in Playwright, WCAG 2.2 AA | [0011](decisions/0011-vitest-playwright-axe.md) |
 | Lint | Oxlint with type-aware rules, knip, jscpd; Biome for CSS and JSON | [0012](decisions/0012-oxlint-and-biome.md) |
 | Format | Biome, line width 120 | [0012](decisions/0012-oxlint-and-biome.md) |
 | Python | uv with `uv.lock`; ruff `ALL` and basedpyright `recommended`, no baseline | [0013](decisions/0013-python-ruff-basedpyright.md) |
-| Dev containers | In every repository; Podman, digest-pinned, no host credentials | [0014](decisions/0014-dev-containers.md) |
+| Dev containers | In every repository except a zero-build one; Podman, digest-pinned, no host credentials | [0014](decisions/0014-dev-containers.md), [0019](decisions/0019-zero-build-repositories.md) |
 | Agent isolation | The container or VM is the boundary; no OS-level sandbox inside it | [0017](decisions/0017-agent-worker-isolation.md) |
 | CI | Shared workflows from LandinHaus/workflows, one required check; workflows for one organization stay in its `.github` | [0015](decisions/0015-shared-ci-workflows.md) |
 | CI operating systems | Linux on every pull request; Windows on the release pull request, or weekly where a repository has none; no macOS | [0018](decisions/0018-other-operating-systems-in-ci.md) |

@@ -10,7 +10,7 @@ Contributors and unattended agents need the same toolchain, and agents need a bo
 
 ## Decision
 
-- Every repository ships `.devcontainer/devcontainer.json`.
+- Every repository ships `.devcontainer/devcontainer.json`, except a zero-build one by [0019](0019-zero-build-repositories.md).
 - Podman runs the containers: rootless, with no daemon, and with no Docker Desktop license.
 - The config works with Podman. It maps the host user into the container with `--userns=keep-id`.
 - Base images are pinned by digest. CLIs and tools inside are pinned to exact versions.
@@ -25,7 +25,7 @@ Contributors and unattended agents need the same toolchain, and agents need a bo
 
 ## Consequences
 
-- A repository with only text still ships a container, so every repository starts the same way.
+- A repository with only text still ships a container, so it starts the same way as a repository with a build.
 - A tool bump changes the image tag and digest together, by hand where Dependabot cannot see it.
 - After a change to the image or its creation settings, the container is rebuilt, not reused.
 - A branch cannot try a new container config through an agent; a person tests it first.
