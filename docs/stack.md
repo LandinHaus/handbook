@@ -5,7 +5,7 @@ One choice per concern. Each row links the decision that gives the reasons and t
 | Concern | Choice | Decision |
 |---|---|---|
 | Language and runtime | TypeScript strict, ESM only, on the newest Node.js LTS line (`engines.node >=26`) | [0001](decisions/0001-typescript-on-node.md) |
-| Package manager | pnpm in every JavaScript repository except a zero-build one, which uses npm; pinned in `packageManager`; workspaces with catalogs, strict peers and a 3-day release cooldown | [0002](decisions/0002-pnpm-workspaces.md), [0019](decisions/0019-zero-build-repositories.md) |
+| Package manager | pnpm in every JavaScript repository, pinned in `packageManager`; workspaces with catalogs, strict peers and a 3-day release cooldown; npm in a zero-build repository | [0002](decisions/0002-pnpm-workspaces.md), [0019](decisions/0019-zero-build-repositories.md) |
 | Repository layout | One monorepo per product, split by toolchain; coarse packages | [0003](decisions/0003-monorepo-layout.md) |
 | Build | Vite for apps; plain `tsc` per library package | [0001](decisions/0001-typescript-on-node.md), [0004](decisions/0004-tanstack-router-and-start.md) |
 | Router and app framework | TanStack Router with TanStack Start | [0004](decisions/0004-tanstack-router-and-start.md) |
