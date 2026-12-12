@@ -13,7 +13,7 @@ Some TypeScript repositories have no build step and ship no runtime dependencies
 - A zero-build repository holds TypeScript that runs as committed through Node.js type stripping. It has no build or bundle step and no `dependencies` in its `package.json`.
 - Dev tools, such as TypeScript and Oxlint, are `devDependencies`.
 - Tests run on `node:test`.
-- Coverage comes from `node --test --experimental-test-coverage`, with the floors of [Testing](../testing.md#coverage) as `--test-coverage-lines`, `--test-coverage-branches` and `--test-coverage-functions`.
+- Coverage comes from `node --test --experimental-test-coverage`, with the line, branch and function floors of [Testing](../testing.md#coverage) as `--test-coverage-lines`, `--test-coverage-branches` and `--test-coverage-functions`.
 - npm, which ships with Node.js, installs the dev tools from `package-lock.json` with `npm ci --ignore-scripts`.
 - `.npmrc` sets `min-release-age=3`, the same 3-day cooldown as pnpm and Dependabot.
 - The repository ships no dev container.
