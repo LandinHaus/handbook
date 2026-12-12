@@ -10,7 +10,7 @@ Monorepos hold many packages. They need one version per dependency, a build orde
 
 ## Decision
 
-- pnpm manages every JavaScript repository, docs sites included. Monorepos use pnpm workspaces.
+- pnpm manages every JavaScript repository, docs sites included. Monorepos use pnpm workspaces. A zero-build repository uses npm by [0019](0019-zero-build-repositories.md).
 - Catalogs hold each shared dependency version once, with `catalogMode: strict`.
 - Peer dependencies are strict.
 - CI installs with `--frozen-lockfile --ignore-scripts`.
@@ -28,7 +28,7 @@ Monorepos hold many packages. They need one version per dependency, a build orde
 
 ## Rejected
 
-- npm for single packages and docs sites: a second package manager and lockfile format, with no catalogs.
+- npm for single packages with a build and for docs sites: a second package manager and lockfile format, with no catalogs.
 - A pnpm version set only in CI: local installs and the dev container drift from it.
 - npm workspaces: hoisting, no topological run order, version alignment by hand, no changed-since filter.
 - Bun: a second runtime beside Node.

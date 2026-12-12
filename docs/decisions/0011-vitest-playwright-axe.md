@@ -10,7 +10,7 @@ Logic packages, UI components, Web Workers and whole pages need tests. Component
 
 ## Decision
 
-- Vitest is the one test runner, scripts and docs sites included, with two projects.
+- Vitest is the one test runner, scripts and docs sites included, with two projects. A zero-build repository uses `node:test` by [0019](0019-zero-build-repositories.md).
   - `node` runs logic packages and a server-render test of every base component.
   - `browser` runs component tests in Chromium through Playwright.
 - Vitest is a dev dependency. A package that ships no dependencies keeps shipping none.
