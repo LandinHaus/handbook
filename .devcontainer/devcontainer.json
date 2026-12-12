@@ -1,10 +1,6 @@
 {
   "name": "handbook",
-  "initializeCommand": [
-    "sh",
-    "-c",
-    "set -e; common=$(cd \"$(git rev-parse --git-common-dir)\" && pwd); printf 'WORKSPACE=%s\\nGIT_COMMON=%s\\n' \"$PWD\" \"$common\" > .devcontainer/.env"
-  ],
+  "initializeCommand": ["sh", ".devcontainer/initialize.sh"],
   "dockerComposeFile": "compose.yaml",
   "service": "app",
   "workspaceFolder": "${localWorkspaceFolder}",
