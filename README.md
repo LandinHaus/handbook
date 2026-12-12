@@ -26,6 +26,30 @@ The repository's own `AGENTS.md` holds its commands, layers and exceptions. The 
 | [Agents](docs/agents.md) | How coding agents work in these repositories |
 | [Open questions](docs/open-questions.md) | Undecided points and repositories that differ from a decision |
 
+## Dev container
+
+This repository ships a dev container by [decision 0014](docs/decisions/0014-dev-containers.md). Podman runs it. Start it with the [devcontainer CLI](https://github.com/devcontainers/cli):
+
+```sh
+devcontainer up --workspace-folder . --docker-path podman --docker-compose-path podman-compose
+```
+
+The container mounts the checkout and, read-only, its git directory. It cannot write git hooks or git config. Commits run on the host.
+
+Host tools still run some files the container can change. Review its changes to hook configs, install scripts and `.vscode/` before you commit on the host.
+
+The devcontainer CLI forwards no credentials into the container. VS Code Dev Containers forwards the host's git and Docker credentials and copies its `.gitconfig`. Turn this off in your VS Code user settings:
+
+```json
+{
+  "dev.containers.gitCredentialHelperConfigLocation": "none",
+  "dev.containers.dockerCredentialHelper": false,
+  "dev.containers.copyGitConfig": false
+}
+```
+
+VS Code also forwards the SSH agent whenever `SSH_AUTH_SOCK` is set in its environment. No setting turns this off. Start VS Code without `SSH_AUTH_SOCK`, or use the devcontainer CLI.
+
 ## License
 
 See [LICENSE](LICENSE).
