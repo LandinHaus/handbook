@@ -34,9 +34,9 @@ This repository ships a dev container by [decision 0014](docs/decisions/0014-dev
 devcontainer up --workspace-folder . --docker-path podman --docker-compose-path podman-compose
 ```
 
-The container mounts the checkout. It mounts the checkout's `.git` and the shared git directory read-only, so it cannot change git hooks or git config. Commits run on the host.
+The container mounts the checkout. It mounts the checkout's `.git` and the shared git directory read-only, so it cannot change their hooks or config. Commits run on the host.
 
-Host tools still run some files the container can change. Review its changes to `.devcontainer/`, hook configs, install scripts and `.vscode/` before you commit or start the container again.
+Host tools still run some files the container can change. Review its changes to `.devcontainer/`, hook configs, install scripts and `.vscode/` before you commit or start the container again. Host git run in a subfolder uses a `.git` the container planted there. Check that `find . -mindepth 2 -name .git` prints nothing.
 
 The devcontainer CLI forwards no credentials into the container. VS Code Dev Containers forwards the host's git and Docker credentials, copies its `.gitconfig` and mounts its Wayland socket. Turn this off in your VS Code user settings:
 
@@ -45,7 +45,8 @@ The devcontainer CLI forwards no credentials into the container. VS Code Dev Con
   "dev.containers.gitCredentialHelperConfigLocation": "none",
   "dev.containers.dockerCredentialHelper": false,
   "dev.containers.copyGitConfig": false,
-  "dev.containers.mountWaylandSocket": false
+  "dev.containers.mountWaylandSocket": false,
+  "dev.containers.forwardWSLServices": false
 }
 ```
 

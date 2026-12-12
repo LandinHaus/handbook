@@ -12,6 +12,7 @@ services:
     # Host paths are kept so git worktree paths match on both sides. Git runs on the host, so git hooks or config written in
     # the container would run there. Both git mounts are read-only: the checkout's .git (a file in a linked worktree, which
     # could otherwise point host git elsewhere) and the shared git directory. In a regular clone the two are the same path.
+    # A .git the container plants in a subfolder stays possible; the README says how to check for one.
     # Shared SELinux label (z): containers of other worktrees mount the same .git.
     volumes:
       - ${WORKSPACE}:${WORKSPACE}:z
