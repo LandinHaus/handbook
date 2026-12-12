@@ -23,7 +23,7 @@ The worst outcome of a wrong change sets the care it gets.
 |---|---|---|
 | Routine | Local and easy to undo | Build, review, fix, merge. A behavior-free change skips review |
 | Elevated | Can break the build, the release path or another component; changes a dependency or behavior others rely on | As routine, with review always |
-| Critical | Security, access, secrets, input validation, data loss, money, harm; anything that cannot be undone, such as a publish or a migration | A [spec](#specs) even without an issue, a deeper review with a security pass |
+| Critical | Security, access, secrets, input validation, data loss, money, harm; anything that cannot be undone, such as a publish or a migration | A [spec](#specs) before the build, even without an issue, a deeper review with a security pass |
 
 - Text that steers machines takes the class of what it controls.
 - Between two classes, take the higher one.
