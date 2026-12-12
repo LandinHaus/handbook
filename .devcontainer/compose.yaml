@@ -1,0 +1,21 @@
+# PROJECT, WORKSPACE and GIT_COMMON come from .env, written by initialize.sh
+name: ${PROJECT}
+services:
+  app:
+    # node:26.13.0-bookworm-slim, pinned by digest. Its user node (uid 1000) runs the commands.
+    image: docker.io/library/node:26.13.0-bookworm-slim@sha256:bc0a2afd3b74ce12222fc8bab99271e66257f021078f5f4a5d687a77d280c1d9
+    user: node
+    # rootless podman: map the host user to the container user node (uid 1000) so the bind mount is writable
+    userns_mode: keep-id:uid=1000,gid=1000
+    ulimits:
+      core: 0
+    # Host paths are kept so git worktree paths match on both sides. Git runs on the host, so git hooks or config written in
+    # the container would run there. Both git mounts are read-only: the checkout's .git (a file in a linked worktree, which
+    # could otherwise point host git elsewhere) and the shared git directory. In a regular clone the two are the same path.
+    # A .git the container plants in a subfolder stays possible; the README says how to check for one.
+    # Shared SELinux label (z): containers of other worktrees mount the same .git.
+    volumes:
+      - ${WORKSPACE}:${WORKSPACE}:z
+      - ${WORKSPACE}/.git:${WORKSPACE}/.git:ro,z
+      - ${GIT_COMMON}:${GIT_COMMON}:ro,z
+    command: sleep infinity
