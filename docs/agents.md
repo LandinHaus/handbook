@@ -23,16 +23,30 @@ The worst outcome of a wrong change sets the care it gets.
 |---|---|---|
 | Routine | Local and easy to undo | Build, review, fix, merge. A behavior-free change skips review |
 | Elevated | Can break the build, the release path or another component; changes a dependency or behavior others rely on | As routine, with review always |
-| Critical | Security, access, secrets, input validation, data loss, money, harm; anything that cannot be undone, such as a publish or a migration | A written spec with acceptance checks, a fresh check of the spec, a deeper review with a security pass |
+| Critical | Security, access, secrets, input validation, data loss, money, harm; anything that cannot be undone, such as a publish or a migration | A [spec](#specs) before the build, a deeper review with a security pass |
 
 - Text that steers machines takes the class of what it controls.
 - Between two classes, take the higher one.
 
+## Specs
+
+Each issue an agent builds holds one spec form. Its author checks the spec once, when writing the issue. No separate spec check runs before the build.
+
+- **Goal**: the result, in one sentence.
+- **Why**: the problem, the risk class and its reason.
+- **Done when**: 1 to 4 items, each with a command that checks it.
+- **Size**: the expected size of the change.
+- **Not in scope**: what the change leaves out.
+- **Links**: related issues, pull requests and decisions.
+
+A spec stays under 200 words.
+
 ## Review
 
-- A fresh reviewer reviews each pull request head. It never saw the build session.
-- The reviewer runs on a model at least as strong as the author's.
-- The reviewer stops when the head moved or checks are red.
+- Each pull request head gets one reviewer by default. More reviewers are an option for riskier work.
+- A reviewer is fresh: it never saw the build session.
+- Each reviewer runs on a model at least as strong as the author's.
+- A reviewer stops when the head moved or checks are red.
 - Each finding states a failure scenario. Nits and findings without one drop.
 - When a reviewer's context compacts, its review is void and runs again.
 - The loop is one build, one review, one fix and one recheck of the fix. One more round at most, then the owner decides.
