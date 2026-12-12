@@ -23,14 +23,14 @@ The worst outcome of a wrong change sets the care it gets.
 |---|---|---|
 | Routine | Local and easy to undo | Build, review, fix, merge. A behavior-free change skips review |
 | Elevated | Can break the build, the release path or another component; changes a dependency or behavior others rely on | As routine, with review always |
-| Critical | Security, access, secrets, input validation, data loss, money, harm; anything that cannot be undone, such as a publish or a migration | A [spec](#specs) before the build, a deeper review with a security pass |
+| Critical | Security, access, secrets, input validation, data loss, money, harm; anything that cannot be undone, such as a publish or a migration | A [spec](#specs) even without an issue, a deeper review with a security pass |
 
 - Text that steers machines takes the class of what it controls.
 - Between two classes, take the higher one.
 
 ## Specs
 
-Each issue an agent builds holds one spec form. Its author checks the spec once, when writing the issue. No separate spec check runs before the build.
+Each issue an agent builds holds one spec form, at every risk class. Its author checks the spec once, when writing the issue. No separate spec check runs before the build.
 
 - **Goal**: the result, in one sentence.
 - **Why**: the problem, the risk class and its reason.
