@@ -17,7 +17,7 @@ Few tests, each one earning its place, plus fixed coverage floors. Tools: [0011]
 
 - Each package has a coverage floor: 80% of lines, statements and functions, 70% of branches. A change that drops below it fails.
 - A package measured below that has its measured value rounded down to a multiple of 5 as its floor, until it reaches the standard.
-- Floors are fixed, not set to the measured value: coverage differs between machines and CI runs, and a floor at the measured value fails builds that lost nothing.
+- Floors are fixed, not set to the measured value. Coverage differs between machines and CI runs, so a floor at the measured value fails builds that lost nothing.
 - Changed lines have their own floor of 80%.
 - The test runner measures coverage itself. No hosted coverage service.
 - Mutation testing measures test strength weekly, on core modules, never on a pull request.
