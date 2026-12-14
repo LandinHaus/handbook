@@ -28,5 +28,5 @@ Most code here behaves the same on every operating system, and development happe
 
 - Every operating system on every pull request: scarce runners cancel jobs and hold every merge.
 - macOS on every push to the default branch: a cancelled job still turns the branch red.
-- macOS on the release pull request or weekly: the job often never starts, so the release or the weekly run fails without a fault in the code.
+- macOS on the release pull request or weekly: the job often never starts, which fails the run without a fault in the code.
 - Linux only: Windows-specific code, such as PowerShell hook commands, would reach users untested.
