@@ -1,0 +1,41 @@
+# 0020 Release process
+
+## Status
+
+Accepted.
+
+## Context
+
+Every repository that releases runs release-please, and each one named its release pull requests, tags and releases its own way. Release notes came in sections, with commit links, and with one collapsed section per package where a repository versioned packages apart. A reader could not tell the project and version from a title, and the notes were hard to scan. release-please sets titles, tags and changelog types from its configuration ([manifest releaser](https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md)). It cannot name a release `<repository> v<version>` or print the notes as one flat list.
+
+## Decision
+
+- release-please opens one release pull request from the Conventional Commits on `main`. The owner merges it, and the merge releases.
+- One version per repository. Every package, app, plugin and manifest of a repository carries it, and all of them release together.
+- release-please has one package, the root `.`. Every other versioned file of the repository is in its `extra-files`.
+- Repositories do not share a version. Each one releases when it has changes.
+- Release pull request title: `chore(main): release <repository> v<version>`, set by `pull-request-title-pattern`.
+- Tag: `v<version>`, set by `include-component-in-tag: false`.
+- Release name: `<repository> v<version>`.
+- Release notes: one flat bullet list of user-visible changes. Breaking changes come first, each marked `**Breaking:**`. Each entry links its pull request. The notes have no headings, commit links or collapsed sections.
+- The `finish-release` action of [LandinHaus/workflows](https://github.com/LandinHaus/workflows) sets the name and the notes after release-please creates the release. It runs in a job of its own.
+- Changelog types are the same everywhere. `feat`, `fix`, `perf`, `revert` and `docs` reach the notes and start a release. `refactor`, `test`, `build`, `ci`, `chore` and `style` stay hidden.
+- A breaking change carries `!` in the pull request title, such as `feat!:`. A footer alone gives a notes entry without its pull request link.
+- Dependabot commits as `chore(deps)` and `chore(deps-dev)`: `commit-message: { prefix: chore, include: scope }` on every ecosystem. A dependency update alone releases nothing.
+- The shared configuration is `templates/release-please-config.json` of LandinHaus/workflows, with the caller workflows `templates/release.yml` and `templates/release-npm.yml`.
+- A repository that changes its tag format keeps its old tags. It sets `last-release-sha` to the commit of its last release, so release-please finds where to start. It removes the setting once the first release in the new format is merged.
+
+## Consequences
+
+- `CHANGELOG.md` and the release pull request keep release-please's sections and commit links. Only the GitHub Release is flat.
+- Every repository runs one more job, pinned like the shared workflows. An owner with the Actions policy `selected` allows `LandinHaus/workflows/actions/*@*`.
+- A repository whose packages had their own versions moves them to one version in a major release.
+- A release of one package of a repository releases every package of it, unchanged ones included.
+
+## Rejected
+
+- One version across all repositories: unrelated projects would release without changes, and a version would no longer say what changed.
+- Separate versions per package, also with the `linked-versions` plugin: each package keeps its own component, tag and collapsed section in the release pull request.
+- release-please's `github` changelog type: it lists every merged pull request with its author, chores and CI changes included.
+- The default release name `v<version>`: in a feed or a notification, the name alone does not say which project released.
+- A component in the tag, such as `<repository>-v<version>`: the repository already names the project, and tools that pick the newest release expect `v<version>`.

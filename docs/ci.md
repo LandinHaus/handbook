@@ -34,7 +34,7 @@ Every repository has one required check, pins everything by SHA and calls the sh
 - `main` is the only long-lived branch and stays releasable. A red `main` is fixed before anything else merges.
 - Pull requests merge by squash only. Titles follow Conventional Commits.
 - The default branch ruleset requires linear history, signed commits, resolved threads, `check` and CodeQL results.
-- release-please opens one release pull request. Merging it releases.
+- release-please opens one release pull request. Merging it releases. Titles, tags, names, notes and versions follow [0020](decisions/0020-release-process.md).
 - npm packages publish through trusted publishing with provenance.
 - Scorecard runs weekly.
 
