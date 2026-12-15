@@ -27,6 +27,7 @@ One choice per concern. Each row links the decision that gives the reasons and t
 | Agent isolation | The container or VM is the boundary; no OS-level sandbox inside it | [0017](decisions/0017-agent-worker-isolation.md) |
 | CI | Shared workflows from LandinHaus/workflows, one required check; workflows for one organization stay in its `.github` | [0015](decisions/0015-shared-ci-workflows.md) |
 | CI operating systems | Linux on every pull request; Windows on the release pull request, or weekly where a repository has none; no macOS | [0018](decisions/0018-other-operating-systems-in-ci.md) |
+| Releases | release-please, one version per repository; release pull request `chore(main): release <repository> v<version>`, tag `v<version>`, release `<repository> v<version>` with one flat list of notes | [0020](decisions/0020-release-process.md) |
 | Docs sites | Docusaurus | [0016](decisions/0016-docusaurus.md) |
 
 Testing practice: [Testing](testing.md). CI practice: [CI](ci.md).
