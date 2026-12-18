@@ -21,7 +21,7 @@ Most code here behaves the same on every operating system, and development happe
 
 - A Windows fault shows on the release pull request or in the weekly run, not on the pull request that caused it. Finding the cause means searching the changes since the last such run.
 - A macOS fault shows only in a local run on a Mac. Code that differs on macOS depends on that run.
-- Hosted runner capacity no longer turns the default branch red or holds merges and releases.
+- Scarce hosted runners never turn the default branch red or hold merges and releases.
 - Pull requests finish faster and use fewer runner minutes.
 
 ## Rejected

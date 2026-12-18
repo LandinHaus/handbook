@@ -25,7 +25,7 @@ Every repository has one required check, pins everything by SHA and calls the sh
 
 ## Dependencies
 
-- Dependabot updates every ecosystem, GitHub Actions included, with a 3-day cooldown and grouped pull requests.
+- Dependabot updates every ecosystem, GitHub Actions included, weekly with a 3-day cooldown. Minor and patch updates come in grouped pull requests. A major update gets a pull request of its own.
 - pnpm holds back releases younger than 3 days (see [0002](decisions/0002-pnpm-workspaces.md)).
 - Dependency review gates licenses and vulnerabilities. A license exception names one package and its reason.
 

@@ -29,5 +29,6 @@ One choice per concern. Each row links the decision that gives the reasons and t
 | CI operating systems | Linux on every pull request; Windows on the release pull request, or weekly where a repository has none; no macOS | [0018](decisions/0018-other-operating-systems-in-ci.md) |
 | Releases | release-please, one version per repository; release pull request `chore(main): release <repository> v<version>`, tag `v<version>`, release `<repository> v<version>` with one flat list of notes | [0020](decisions/0020-release-process.md) |
 | Docs sites | Docusaurus | [0016](decisions/0016-docusaurus.md) |
+| READMEs and docs | README: what it is, install, quick start, docs link; everything else in the docs, which state what holds now | [0021](decisions/0021-lean-readmes.md) |
 
 Testing practice: [Testing](testing.md). CI practice: [CI](ci.md).

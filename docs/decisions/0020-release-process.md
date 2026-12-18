@@ -6,7 +6,7 @@ Accepted.
 
 ## Context
 
-Every repository that releases runs release-please, and each one named its release pull requests, tags and releases its own way. Release notes came in sections, with commit links, and with one collapsed section per package where a repository versioned packages apart. A reader could not tell the project and version from a title, and the notes were hard to scan. release-please sets titles, tags and changelog types from its configuration ([manifest releaser](https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md)). It cannot name a release `<repository> v<version>` or print the notes as one flat list.
+Every repository that releases runs release-please. A reader should tell the project and version from a title alone and scan the notes at a glance. Notes in sections, with commit links and one collapsed section per package, are hard to scan. release-please sets titles, tags and changelog types from its configuration ([manifest releaser](https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md)). It cannot name a release `<repository> v<version>` or print the notes as one flat list.
 
 ## Decision
 
