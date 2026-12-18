@@ -37,6 +37,7 @@ Few tests, each one earning its place, plus fixed coverage floors. Tools: [0011]
 - Tested code takes time, randomness and I/O as parameters.
 - CI runs several times slower than a laptop. A test that takes more than 5 seconds locally needs a smaller fixture.
 - Committed fixtures are synthetic. Real user files feed local-only tests.
+- A test that fails without a code change is fixed or deleted the same day. CI never retries a failed test.
 
 ## Measured data and models
 

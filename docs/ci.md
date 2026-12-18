@@ -1,12 +1,33 @@
 # CI
 
-Every repository has one required check, pins everything by SHA and calls the shared workflows. The details, inputs and setup checklist live in [LandinHaus/workflows](https://github.com/LandinHaus/workflows) and its [CI conventions](https://github.com/LandinHaus/workflows/blob/main/docs/ci-conventions.md). The decision: [0015](decisions/0015-shared-ci-workflows.md).
+Every repository has one required check, pins everything by SHA and calls the shared workflows. Every job catches a fault that no other job catches. The details, inputs and setup checklist live in [LandinHaus/workflows](https://github.com/LandinHaus/workflows) and its [CI conventions](https://github.com/LandinHaus/workflows/blob/main/docs/ci-conventions.md). The decision: [0015](decisions/0015-shared-ci-workflows.md).
 
 ## Required check
 
 - One required job, `check`, built with `re-actors/alls-green` and `if: always()`. It needs every gate and product job.
-- No workflow-level `paths:` filter on a required workflow. A skipped workflow leaves its check pending and blocks the merge.
-- Every gate also runs on `merge_group`.
+- Every gate is a job of `ci.yml`: the shared gates, the title check, dependency review and CodeQL. No gate runs as a workflow of its own.
+- No workflow-level `paths:` filter on a required workflow. A skipped workflow leaves its check pending and blocks the merge ([GitHub](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks#handling-skipped-but-required-checks)).
+
+## Events
+
+- `ci.yml` runs on pushes to `main`, on pull requests when opened, reopened or synchronized, and weekly.
+- It does not run on `edited`. Bots and release-please edit pull request bodies, and each edit would rerun every job.
+- After a fix to a title or body, rerun the failed jobs. The title and body checks read the live pull request.
+- A pull request run cancels the older run of the same pull request. A run on `main` never cancels. This holds for every workflow that runs on pull requests, CodeQL included.
+- There is no merge queue. With one maintainer it adds a full run to every merge, and the push run on `main` catches a conflict between merges.
+- The `merge_group` trigger stays, so a merge queue needs no workflow change.
+
+## Lean runs
+
+Standard runners are free in public repositories ([billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)). The limits are wall time and 20 concurrent jobs per account on GitHub Free ([limits](https://docs.github.com/en/actions/reference/limits)).
+
+- A job that repeats another job's check is removed. A job that fails only when another job fails too is merged into it.
+- Checks that take seconds share one job. Each job pays for its own runner start.
+- A step whose result does not depend on a matrix value runs in one leg only.
+- A build or image that several jobs need is built once and passed on as an artifact.
+- The Pages workflow builds on a pull request only where `ci.yml` builds no site.
+- A dev container image builds when its files change and in the weekly run.
+- CI jobs cache package downloads. A workflow that publishes or deploys restores no cache, so a poisoned cache cannot reach a release ([caching](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching)).
 
 ## Affected-only builds
 
@@ -37,7 +58,7 @@ Every repository has one required check, pins everything by SHA and calls the sh
 - The default branch ruleset requires linear history, signed commits, resolved threads, `check` and CodeQL results.
 - release-please opens one release pull request. Merging it releases. Titles, tags, names, notes and versions follow [0020](decisions/0020-release-process.md).
 - npm packages publish through trusted publishing with provenance.
-- Scorecard runs weekly.
+- Scorecard runs weekly and on ruleset changes, not on every push.
 
 ## Public text
 

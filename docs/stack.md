@@ -25,7 +25,7 @@ One choice per concern. Each row links the decision that gives the reasons and t
 | Python | uv with `uv.lock`; ruff `ALL` and basedpyright `recommended`, no baseline | [0013](decisions/0013-python-ruff-basedpyright.md) |
 | Dev containers | In every repository except a zero-build one; Podman, digest-pinned, no host credentials | [0014](decisions/0014-dev-containers.md), [0019](decisions/0019-zero-build-repositories.md) |
 | Agent isolation | The container or VM is the boundary; no OS-level sandbox inside it | [0017](decisions/0017-agent-worker-isolation.md) |
-| CI | Shared workflows from LandinHaus/workflows, one required check; workflows for one organization stay in its `.github` | [0015](decisions/0015-shared-ci-workflows.md) |
+| CI | Shared workflows from LandinHaus/workflows, one required check, every gate a job of `ci.yml`; no merge queue; workflows for one organization stay in its `.github` | [0015](decisions/0015-shared-ci-workflows.md) |
 | CI operating systems | Linux on every pull request; Windows on the release pull request, or weekly where a repository has none; no macOS | [0018](decisions/0018-other-operating-systems-in-ci.md) |
 | Releases | release-please, one version per repository; release pull request `chore(main): release <repository> v<version>`, tag `v<version>`, release `<repository> v<version>` with one flat list of notes; light CI on a release pull request that changes only versions | [0020](decisions/0020-release-process.md) |
 | Docs sites | Docusaurus | [0016](decisions/0016-docusaurus.md) |

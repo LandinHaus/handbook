@@ -11,6 +11,8 @@ Every repository that releases runs release-please. A reader should tell the pro
 ## Decision
 
 - release-please opens one release pull request from the Conventional Commits on `main`. The owner merges it, and the merge releases.
+- release-please leaves `always-update` and `separate-pull-requests` unset. A merge that leaves the notes unchanged does not rewrite the release pull request ([manifest releaser](https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md)).
+- Only release-please writes to the release branch. A file derived for a release is written on `main` or in the release run.
 - One version per repository. Every package, app, plugin and manifest of a repository carries it, and all of them release together.
 - release-please has one package, the root `.`. Every other versioned file of the repository is in its `extra-files`.
 - Repositories do not share a version. Each one releases when it has changes.
@@ -41,7 +43,7 @@ Every repository that releases runs release-please. A reader should tell the pro
 - Every repository runs one more job, pinned like the shared workflows. An owner with the Actions policy `selected` allows `LandinHaus/workflows/actions/*@*`.
 - A repository whose packages had their own versions moves them to one version in a major release.
 - A release of one package of a repository releases every package of it, unchanged ones included.
-- release-please rewrites the release pull request after every push to `main`. The light run keeps each rewrite cheap: it runs the gates, CodeQL and the release-only jobs, not full CI.
+- release-please rewrites the release pull request after every push to `main` that changes its notes. The light run keeps each rewrite cheap: it runs the gates, CodeQL and the release-only jobs, not full CI.
 - A version-only change reaches the tag without the tests the light run skips. A test that breaks on the new version shows only on `main`, after the tag.
 - Each workflow with heavy jobs calls `release-pr.yml` once and gates those jobs. Its required jobs skip only by `if`, never by a path filter.
 
@@ -51,7 +53,9 @@ Every repository that releases runs release-please. A reader should tell the pro
 - Separate versions per package, also with the `linked-versions` plugin: each package keeps its own component, tag and collapsed section in the release pull request.
 - release-please's `github` changelog type: it lists every merged pull request with its author, chores and CI changes included.
 - The default release name `v<version>`: in a feed or a notification, the name alone does not say which project released.
-- Full CI on every release pull request: release-please rewrites it after every push to `main`, and each rewrite reruns tests that version lines rarely break.
+- Full CI on every release pull request: release-please rewrites it after every push to `main` that changes its notes, and each rewrite reruns tests that version lines rarely break.
+- A second commit on the release branch, such as a derived file: the light check cannot tell it from a new script, so every rewrite runs full CI.
+- `always-update`: it rewrites the release pull request after every push to `main`, also when the notes stay the same.
 - Skipping CodeQL on a light release pull request: the code scanning rule then blocks its merge.
 - Path filters for release pull requests: a workflow skipped by a filter leaves its required checks pending and blocks the merge.
 - The branch name or the file list alone as the test: anyone with push access can use that branch name. A version file can also carry a new script.
