@@ -9,6 +9,7 @@ These rules decide how code is chosen, cut and layered. The goal is a stack that
 - **The owner approves new kinds.** A new language, framework, build tool or runtime needs the owner's yes before the first line.
 - **Strict typing everywhere.** TypeScript strict, strict type checking in Python, warnings as errors in C++. Schemas, message ids and configuration are typed too.
 - **Full gates from the first commit.** Lint, types, tests, contract checks, CodeQL and dependency review run on every pull request. See [CI](ci.md).
+- **Fix failures at the cause.** Nobody loosens, skips or disables a check to turn a build green.
 
 ## Reuse order
 
@@ -20,7 +21,7 @@ Take the first option that does the whole job:
 4. A maintained package: recent releases, a license on the allow-list, a size that fits. Name it and the reason in the pull request.
 5. New code.
 
-A few lines of own code beat a new dependency.
+A few lines of own code beat a new dependency. Code from an outside package comes in as a pinned dependency, never as a copy in the repository.
 
 ## Shaping code
 
@@ -29,8 +30,13 @@ A few lines of own code beat a new dependency.
 - **Deep modules.** A module hides much behind a small interface. Callers learn the interface, not the internals.
 - **One job per unit.** Each function, module and file does one job and carries its name. Never `utils`, `helpers`, `common`, `misc` or `shared`.
 - **Validate at the edges.** Check data where it enters: user input, files, the network, another process. Inside, trust the types. An error you cannot handle propagates.
+- **Providers.** Interchangeable integrations are called providers. Their folders group them by capability.
 - **Comments say why.** One line, only where the code cannot say it.
 - **US spelling** in identifiers and prose, so code and docs use the same word.
+
+## UI
+
+- No layout shift anywhere. Content that loads, appears or changes later holds its space from the first render.
 
 ## Layers
 
