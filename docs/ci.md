@@ -13,8 +13,8 @@ Every repository has one required check, pins everything by SHA and calls the sh
 - A monorepo computes its changed areas in an early job, with `dorny/paths-filter` or pnpm's changed-since filter.
 - Area jobs run by `if:` and appear in `allowed-skips`. A job skipped by `if:` reports success.
 - A dependency map in the repository lists which areas depend on which.
-- Weekly and release runs build everything, so a wrong map hides a break for a week at most.
-- A release pull request that changes only versions and changelogs skips tests, builds and CodeQL. See [0020](decisions/0020-release-process.md).
+- Weekly runs and every push to `main` build everything, so a wrong map hides a break for a week at most.
+- A release pull request that changes only versions and changelogs skips tests, builds, site builds and CodeQL. See [0020](decisions/0020-release-process.md).
 
 ## Workflow hygiene
 
