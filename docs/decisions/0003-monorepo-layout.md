@@ -18,8 +18,8 @@ One maintainer changes schemas, logic, data and UI together. With one repository
 - Packages start coarse. A package splits only when a second consumer needs part of it on its own release cycle.
 - A pull request builds and tests only what it touches plus its dependents. See [CI](../ci.md).
 - Shared source files, such as design tokens, shared configs and brand assets, live once upstream. The upstream repository ships them as a package.
+- Each organization has one brand package, `@<org>/brand` from its repository `<Org>/brand`: design tokens as CSS and typed constants, fonts and logos. Glue for one app, such as a Mantine theme, stays in that app and builds on the brand package.
 - Shared packages come from npm: the upstream repository publishes each release with provenance, and a consumer pins its exact version.
-- Brand fonts are the one exception. A consumer keeps a copy of the font files and records the upstream commit beside it.
 
 ## Consequences
 
@@ -27,7 +27,6 @@ One maintainer changes schemas, logic, data and UI together. With one repository
 - The repository needs an affected-areas plan and one aggregate required check.
 - Each toolchain of a hardware repository owns one top-level folder, so its CI job filters by path.
 - A consumer takes a change to a shared file by raising its pinned version.
-- A copied font is refreshed together with its recorded commit, never edited by hand.
 
 ## Rejected
 
