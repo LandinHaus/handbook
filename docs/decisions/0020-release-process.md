@@ -12,7 +12,12 @@ Every repository that releases runs release-please. A reader should tell the pro
 
 - release-please opens one release pull request from the Conventional Commits on `main`. The owner merges it, and the merge releases.
 - release-please leaves `always-update` and `separate-pull-requests` unset. A merge that leaves the notes unchanged does not rewrite the release pull request ([manifest releaser](https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md)).
-- Only release-please writes to the release branch. A file derived for a release is written on `main` or in the release run.
+- CedarLoom/cedarloom, CedarLoom/directory and LandinHaus/workflows merge to `main` several times a day. They refresh the release pull request once a day and on a manual run.
+- Their push run opens and updates no release pull request. It only releases a merged one, so the merge still releases at once.
+- Before merging there, the owner runs the release workflow by hand and waits for the checks. The release then lists every change on `main`.
+- Every other repository refreshes the release pull request on each push to `main`.
+- Only the release App writes to the release branch. A file derived for a release is written on `main`, in the release run or by that App.
+- The caller names each file the App derives onto the release branch in the `derived` input of `release-pr.yml`. A job on the light path checks its content.
 - One version per repository. Every package, app, plugin and manifest of a repository carries it, and all of them release together.
 - release-please has one package, the root `.`. Every other versioned file of the repository is in its `extra-files`.
 - Repositories do not share a version. Each one releases when it has changes.
@@ -27,8 +32,8 @@ Every repository that releases runs release-please. A reader should tell the pro
 - The shared configuration is `templates/release-please-config.json` of LandinHaus/workflows, with the caller workflows `templates/release.yml` and `templates/release-npm.yml`.
 - A release pull request that changes only versions and changelogs runs a light CI. The `release-pr.yml` workflow of [LandinHaus/workflows](https://github.com/LandinHaus/workflows) decides it.
 - It is light only when the release App opened it and made its last change, on release-please's own branch.
-- Every changed file must be the manifest, a changelog or a version file named by the base's `release-please-config.json` or the caller.
-- Each changed line may only swap the old version for the new one, and changelogs may only gain lines.
+- Every changed file must be the manifest, a changelog, a version file or a derived file named by the base's `release-please-config.json` or the caller.
+- Outside derived files, each changed line may only swap the old version for the new one. Changelogs may only gain lines.
 - Anything else runs full CI, including a push by a person onto the release branch.
 - The light run skips tests, builds and site builds by a job-level `if`, so required checks still report.
 - The light run keeps CodeQL, the shared gates, dependency review, the title check and checks of generated files.
@@ -43,7 +48,8 @@ Every repository that releases runs release-please. A reader should tell the pro
 - Every repository runs one more job, pinned like the shared workflows. An owner with the Actions policy `selected` allows `LandinHaus/workflows/actions/*@*`.
 - A repository whose packages had their own versions moves them to one version in a major release.
 - A release of one package of a repository releases every package of it, unchanged ones included.
-- release-please rewrites the release pull request after every push to `main` that changes its notes. The light run keeps each rewrite cheap: it runs the gates, CodeQL and the release-only jobs, not full CI.
+- release-please rewrites the release pull request when its notes change, at each push or at the daily refresh. The light run keeps each rewrite cheap: it runs the gates, CodeQL and the release-only jobs, not full CI.
+- With the daily refresh, a merged change reaches the release pull request up to a day later. A manual run of the release workflow refreshes it at once.
 - A version-only change reaches the tag without the tests the light run skips. A test that breaks on the new version shows only on `main`, after the tag.
 - Each workflow with heavy jobs calls `release-pr.yml` once and gates those jobs. Its required jobs skip only by `if`, never by a path filter.
 
@@ -53,8 +59,9 @@ Every repository that releases runs release-please. A reader should tell the pro
 - Separate versions per package, also with the `linked-versions` plugin: each package keeps its own component, tag and collapsed section in the release pull request.
 - release-please's `github` changelog type: it lists every merged pull request with its author, chores and CI changes included.
 - The default release name `v<version>`: in a feed or a notification, the name alone does not say which project released.
-- Full CI on every release pull request: release-please rewrites it after every push to `main` that changes its notes, and each rewrite reruns tests that version lines rarely break.
-- A second commit on the release branch, such as a derived file: the light check cannot tell it from a new script, so every rewrite runs full CI.
+- Full CI on every release pull request: release-please rewrites it whenever its notes change, and each rewrite reruns tests that version lines rarely break.
+- A refresh after every push where `main` gets several merges a day: each rewrite reruns the light run and CodeQL many times a day.
+- Any second commit on the release branch: the light check cannot tell a derived file it was not told about from a new script.
 - `always-update`: it rewrites the release pull request after every push to `main`, also when the notes stay the same.
 - Skipping CodeQL on a light release pull request: the code scanning rule then blocks its merge.
 - Path filters for release pull requests: a workflow skipped by a filter leaves its required checks pending and blocks the merge.
