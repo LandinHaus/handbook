@@ -18,7 +18,7 @@ Many repositories need the same gates, scanning and publishing. Copies of the sa
 - No merge queue. The push run on `main` checks the merged tree.
 - release-please opens one release pull request through a GitHub App token. npm packages publish through trusted publishing with provenance, with no token.
 - CodeQL runs in advanced setup. Dependency review fails on high severity and on a license outside the allow-list.
-- The allow-list holds permissive licenses plus MPL-2.0 and LGPL. A repository adds GPL or AGPL only on purpose.
+- The allow-list holds permissive licenses, the font license OFL-1.1, MPL-2.0 and LGPL. A repository adds GPL or AGPL only on purpose.
 - Agents change workflow files only in a pull request. Every such pull request waits for the owner's merge.
 - One exception: Dependabot pin updates of the shared workflows merge through auto-merge once `check` is green. Nobody else reviews them.
 
