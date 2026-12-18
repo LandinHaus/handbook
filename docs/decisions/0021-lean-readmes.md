@@ -18,6 +18,7 @@ A README is the first page a visitor reads, on GitHub and on npm. Feature lists 
 
 - Each fact about a project has one home, so a change updates one page.
 - A repository without a docs site keeps its detail in Markdown files under `docs/` and links them from the README.
+
 ## Rejected
 
 - Feature lists and status tags in the README: a second copy of the docs that drifts from them.
