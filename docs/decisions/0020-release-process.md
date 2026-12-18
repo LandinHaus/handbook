@@ -40,9 +40,9 @@ Every repository that releases runs release-please. A reader should tell the pro
 - Every repository runs one more job, pinned like the shared workflows. An owner with the Actions policy `selected` allows `LandinHaus/workflows/actions/*@*`.
 - A repository whose packages had their own versions moves them to one version in a major release.
 - A release of one package of a repository releases every package of it, unchanged ones included.
-- release-please rewrites the release pull request after every push to `main`. The light run keeps each rewrite cheap: a few minutes instead of full CI.
-- A version-only change reaches the tag without tests on the release pull request. A test that breaks on the new version shows only on `main`, after the tag.
-- Whether a ruleset that requires CodeQL results accepts a light release pull request is checked in each repository. Where it blocks, a push by a person onto the release branch runs full CI.
+- release-please rewrites the release pull request after every push to `main`. The light run keeps each rewrite cheap: it runs the gates and the release-only jobs, not full CI.
+- A version-only change reaches the tag without the tests the light run skips. A test that breaks on the new version shows only on `main`, after the tag.
+- Each repository checks whether its ruleset that requires CodeQL results accepts a light release pull request. Where it blocks, a person pushes onto the release branch to run full CI. That run skips the version and changelog checks. release-please's next rewrite brings back the light run.
 - Each workflow with heavy jobs calls `release-pr.yml` once and gates those jobs. Its required jobs skip only by `if`, never by a path filter.
 
 ## Rejected
@@ -51,7 +51,7 @@ Every repository that releases runs release-please. A reader should tell the pro
 - Separate versions per package, also with the `linked-versions` plugin: each package keeps its own component, tag and collapsed section in the release pull request.
 - release-please's `github` changelog type: it lists every merged pull request with its author, chores and CI changes included.
 - The default release name `v<version>`: in a feed or a notification, the name alone does not say which project released.
-- Full CI on every release pull request: release-please rewrites it after every push to `main`, and each rewrite reruns tests that version lines cannot break.
+- Full CI on every release pull request: release-please rewrites it after every push to `main`, and each rewrite reruns tests that version lines rarely break.
 - Path filters for release pull requests: a workflow skipped by a filter leaves its required checks pending and blocks the merge.
 - The branch name or the file list alone as the test: anyone with push access can use that branch name. A version file can also carry a new script.
 - A component in the tag, such as `<repository>-v<version>`: the repository already names the project, and tools that pick the newest release expect `v<version>`.
