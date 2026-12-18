@@ -16,6 +16,7 @@ Many repositories need the same gates, scanning and publishing. Copies of the sa
 - Dependabot opens pin updates after a 3-day cooldown.
 - Each repository has one required check, `check`. Every gate is a job of `ci.yml`. See [CI](../ci.md).
 - No merge queue. The push run on `main` checks the merged tree.
+- A gate stays only when it catches a fault no other job catches, or the owner requires it: zizmor, dependency review and CodeQL. A review of every CI run from 2026-12-02 to 2026-12-18 removed actionlint, typos, the em dash and emoji check and the tests guard: none caught a real fault, and each typos failure was a false positive. Jobs that need a pull request do not start on other events.
 - release-please opens one release pull request through a GitHub App token. npm packages publish through trusted publishing with provenance, with no token.
 - CodeQL runs in advanced setup. Dependency review fails on high severity and on a license outside the allow-list.
 - The allow-list holds permissive licenses, the font license OFL-1.1, MPL-2.0 and LGPL. A repository adds GPL or AGPL only on purpose.
@@ -40,4 +41,5 @@ Many repositories need the same gates, scanning and publishing. Copies of the sa
 - Changesets: it works from changeset files, not from Conventional Commits.
 - semantic-release: no release pull request to hold a release.
 - CodeQL default setup: no manual build for compiled languages.
+- actionlint, typos, an em dash scan and a tests guard as gates: no real catch in the review above. Agents run linters before they push.
 - A permissive-only allow-list: it blocks MPL-2.0 and LGPL dependencies such as axe-core and sharp.
