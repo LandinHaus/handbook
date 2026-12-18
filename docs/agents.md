@@ -58,7 +58,8 @@ A spec stays under 200 words.
 
 - A pull request opens ready for review, never as a draft.
 - While it still gets fixes, it carries the `cl:hold` label. The label comes off when the pull request is ready.
-- Pull request and issue templates stay lean. A short summary for people opens the body. There is no ELI5 section.
+- The pull request template has four sections: Summary, in a few plain words, then Linked issue, Done when and Risk.
+- Issue forms open with a short summary in plain words. Templates have no ELI5 section.
 
 ## Merging
 

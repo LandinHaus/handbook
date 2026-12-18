@@ -21,7 +21,7 @@ Take the first option that does the whole job:
 4. A maintained package: recent releases, a license on the allow-list, a size that fits. Name it and the reason in the pull request.
 5. New code.
 
-A few lines of own code beat a new dependency. Code from an outside package comes in as a pinned dependency, never as a copy in the repository.
+A few lines of own code beat a new dependency. Code from an outside package comes in as a pinned dependency, never as a copy in the repository. Shared files of our own come in the same way (see [0003](decisions/0003-monorepo-layout.md)).
 
 ## Shaping code
 
