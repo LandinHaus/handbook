@@ -4,7 +4,7 @@ This repository is Markdown only. It has no build and no tests.
 
 ## Commands
 
-None. CI runs the shared gates of [LandinHaus/workflows](https://github.com/LandinHaus/workflows). They run zizmor on the workflows, dependency review and CodeQL. They also check the pull request title against Conventional Commits.
+None. CI runs the shared gates of [LandinHaus/workflows](https://github.com/LandinHaus/workflows). They run actionlint and zizmor on the workflows, an em dash and emoji scan on the text, dependency review and CodeQL. They also check the pull request title against Conventional Commits.
 
 ## Before you push
 

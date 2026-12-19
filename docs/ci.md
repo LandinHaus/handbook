@@ -21,7 +21,7 @@ Every repository has one required check, pins everything by SHA and calls the sh
 
 Standard runners are free in public repositories ([billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)). The limits are wall time and 20 concurrent jobs per account on GitHub Free ([limits](https://docs.github.com/en/actions/reference/limits)).
 
-- A job that has caught nothing real over a review window and is not a required control is removed. A job that repeats another job's check is removed. A job that fails only when another job fails too is merged into it.
+- A job that repeats another job's check is removed. A job that fails only when another job fails too is merged into it.
 - Checks that take seconds share one job. Each job pays for its own runner start.
 - A job that needs a pull request runs only on pull requests, so a push or scheduled run starts no runner for it.
 - A step whose result does not depend on a matrix value runs in one leg only.
@@ -44,7 +44,7 @@ Standard runners are free in public repositories ([billing](https://docs.github.
 - `actions/checkout` runs with `persist-credentials: false`.
 - Every job sets `timeout-minutes`.
 - Every `uses:` names a full commit SHA with the version as a comment.
-- zizmor checks the workflows. There is no text, spelling or link checker, and no workflow linter beyond zizmor: they caught nothing real ([0015](decisions/0015-shared-ci-workflows.md)).
+- actionlint and zizmor check the workflows, and one scan fails on an em dash or emoji in tracked text, all in one job. There is no spelling, link or tests-guard check: focused and skipped tests are caught by the lint rules of each repository's own linter ([0015](decisions/0015-shared-ci-workflows.md)).
 
 ## Dependencies
 
