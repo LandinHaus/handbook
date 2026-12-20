@@ -18,10 +18,12 @@ Take the first option that does the whole job:
 1. Code the repository already has. Extend it. Never write a parallel version.
 2. The standard library or the platform.
 3. A dependency the repository already installs.
-4. A maintained package: recent releases, a license on the allow-list, a size that fits. Name it and the reason in the pull request.
+4. A well-proven, maintained package: recent releases, a license on the allow-list, a size that fits, pinned. Name it and the reason in the pull request.
 5. New code.
 
-A few lines of own code beat a new dependency. Code from an outside package comes in as a pinned dependency, never as a copy in the repository. Shared files of our own come in the same way (see [0003](decisions/0003-monorepo-layout.md)).
+A Node.js built-in beats a package when it does the job. A pinned package beats our own code for a solved problem, such as CPU and memory readings. A few lines of own code beat a new dependency.
+
+Code from an outside package comes in as a pinned dependency. Never copy it by hand or commit a copy into a repository, generated file or shipped artifact. The one exception is a release bundle built in CI ([0022](decisions/0022-dependencies-and-release-bundles.md)). Shared files of our own come in as pinned dependencies (see [0003](decisions/0003-monorepo-layout.md)).
 
 ## Shaping code
 
@@ -57,6 +59,10 @@ A few lines of own code beat a new dependency. Code from an outside package come
 - No shims, aliases, fallbacks to old names or formats, migration code, deprecation notes or commented-out code.
 - Nothing from before a project's first release is supported after it. Each store and format starts fresh at that release.
 - A published interface others call follows its own deprecation rule instead. See [API versioning](decisions/0008-api-versioning.md).
+
+## Guards
+
+- A security hook or guard fails closed. When it cannot load or cannot decide, it refuses the action and states the reason.
 
 ## Isolation
 

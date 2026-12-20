@@ -18,6 +18,7 @@ Logic packages, UI components, Web Workers and whole pages need tests. Component
 - Coverage comes from Vitest's v8 provider. Floors follow [Testing](../testing.md#coverage).
 - StrykerJS runs weekly on core modules, never on a pull request.
 - Playwright runs end-to-end tests on a fixed matrix: the full suite on desktop Chromium, a gating subset on phone and other engines.
+- Screenshot and browser end-to-end tests run on every pull request that changes the UI, in every browser that gates a release. No browser is checked only on release pull requests.
 - axe-core is the one accessibility engine, with the WCAG 2.2 AA rule tags, inside Playwright.
 - Screenshot tests use Playwright `toHaveScreenshot` only, inside the pinned Playwright container image.
 - Python code uses pytest.
@@ -26,6 +27,7 @@ Logic packages, UI components, Web Workers and whole pages need tests. Component
 
 - One runner, one config style and one coverage report per package.
 - Screenshot baselines render the same on every machine, because the image is pinned.
+- A browser regression shows on the pull request that caused it, at the cost of more CI time on UI changes.
 - axe brings an MPL-2.0 dependency, which the license allow-list permits.
 
 ## Rejected

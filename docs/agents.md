@@ -41,6 +41,15 @@ Each issue an agent builds holds one spec form, at every risk class. Its author 
 
 A spec stays under 200 words.
 
+## Autonomy
+
+- One level of human involvement sets the defaults. Per-action settings override it per user, owner or repository. Agents never change autonomy settings. See [0024](decisions/0024-autonomy-levels.md).
+- Risk classes stay routine, elevated and critical.
+
+## Resource gates
+
+- A gate that starts or pauses automated work reads measured CPU use and memory pressure. It never reads the load average.
+
 ## Review
 
 - Each pull request head gets one reviewer by default. More reviewers are an option for riskier work.

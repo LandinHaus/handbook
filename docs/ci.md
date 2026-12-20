@@ -59,6 +59,7 @@ Standard runners are free in public repositories ([billing](https://docs.github.
 - The default branch ruleset requires linear history, signed commits, resolved threads, `check` and CodeQL results.
 - release-please opens one release pull request. Merging it releases. Titles, tags, names, notes and versions follow [0020](decisions/0020-release-process.md).
 - npm packages publish through trusted publishing with provenance.
+- A built plugin or action ships from a protected release ref, with an attestation that the publish step checks. See [0023](decisions/0023-release-refs.md).
 - Scorecard runs weekly and on ruleset changes, not on every push.
 
 ## Public text
