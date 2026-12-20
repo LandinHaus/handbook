@@ -68,7 +68,7 @@ A spec stays under 200 words.
 - A pull request opens ready for review, never as a draft.
 - While it still gets fixes, it carries the `cl:hold` label. The label comes off when the pull request is ready.
 - The pull request template has four sections: Summary, in a few plain words, then Linked issue, Done when and Risk.
-- A UI change adds before and after screenshots to the Summary.
+- The Summary ends with a Before | After table, one row per user-visible change, in what a user saw or did and now sees or does. A UI change puts its before and after screenshots in the same table. A refactor, CI or docs-only change writes "No user-visible change".
 - Issue forms open with a short summary in plain words. Templates have no ELI5 section.
 
 ## Merging
