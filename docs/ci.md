@@ -40,6 +40,7 @@ Standard runners are free in public repositories ([billing](https://docs.github.
 
 ## Workflow hygiene
 
+- Every fork pull request from an outside contributor waits for the owner's approval before any workflow runs. See [0025](decisions/0025-fork-pull-request-approval.md).
 - Every workflow starts with `permissions: {}`. Each job grants only what it needs.
 - `actions/checkout` runs with `persist-credentials: false`.
 - Every job sets `timeout-minutes`.

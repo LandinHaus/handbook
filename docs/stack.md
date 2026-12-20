@@ -31,6 +31,7 @@ One choice per concern. Each row links the decision that gives the reasons and t
 | Dependencies | A pinned, maintained package over our own code; Node.js built-ins first; release builds may bundle pinned packages, generated in CI only, with license texts and a manifest | [0022](decisions/0022-dependencies-and-release-bundles.md) |
 | Release refs | Built plugins and actions ship from a generated release branch or tag; `main` is source only; a ruleset and an attestation protect the ref | [0023](decisions/0023-release-refs.md) |
 | Autonomy | One level sets defaults; per-action settings override it; agents never change them | [0024](decisions/0024-autonomy-levels.md) |
+| Fork pull requests | Every fork pull request from an outside contributor waits for the owner's approval before any workflow runs; private repositories run none | [0025](decisions/0025-fork-pull-request-approval.md) |
 | Docs sites | Docusaurus | [0016](decisions/0016-docusaurus.md) |
 | READMEs and docs | README: what it is, install, quick start, docs link; everything else in the docs, which state what holds now | [0021](decisions/0021-lean-readmes.md) |
 
