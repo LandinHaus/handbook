@@ -27,6 +27,7 @@ Few tests, each one earning its place, plus fixed coverage floors. Tools: [0011]
 - Pure functions get closed-form unit tests. Logic packages add property tests.
 - Components get browser tests, and every base component gets a server-render test.
 - Pages get Playwright tests.
+- Screenshot and browser end-to-end tests run on every pull request that changes the UI, in every browser that gates a release. No browser runs only on release pull requests.
 - Accessibility sweeps run axe at 320, 390 and 1280 px, in light, dark and forced-colors mode. Each known finding carries a reason and a review date.
 - Screenshot and SVG baselines run only inside the pinned Playwright image.
 - An import-rule test or lint rule guards the package layers.
