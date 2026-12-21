@@ -20,6 +20,8 @@ jobs:
     permissions: { contents: read, pull-requests: read }
     uses: LandinHaus/workflows/.github/workflows/gates.yml@03c846446f0cb835b9bcba0bf3ae56f07d11a2ad # v0.7.1
   codeql:
+    # Not in the merge group: the code scanning rule does not gate it, and the push run scans the merged tree.
+    if: ${{ github.event_name != 'merge_group' }}
     permissions: { security-events: write, contents: read, actions: read }
     uses: LandinHaus/workflows/.github/workflows/codeql.yml@03c846446f0cb835b9bcba0bf3ae56f07d11a2ad # v0.7.1
     with:
