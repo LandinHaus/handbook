@@ -2,28 +2,45 @@
 
 Every repository has one required check, pins everything by SHA and calls the shared workflows. Every job catches a fault that no other job catches. The details, inputs and setup checklist live in [LandinHaus/workflows](https://github.com/LandinHaus/workflows) and its [CI conventions](https://github.com/LandinHaus/workflows/blob/main/docs/ci-conventions.md). The decision: [0015](decisions/0015-shared-ci-workflows.md).
 
+## Layers
+
+Each event has one job ([0027](decisions/0027-ci-in-layers.md)):
+
+- Pull request: fast and targeted. Lint, type check, tests of the affected areas, title, body, dependency review and CodeQL.
+- Merge queue: the one full gate. The type check is never skipped. Tests run for every area the group changes, on every supported Node.js version, plus build, pack and contract.
+- Default branch: ships only. Release, publish and Pages. It does not repeat the queue's gate.
+- Schedule: audits and slow suites, such as extra browsers and platforms.
+- A repository whose full CI takes under 10 minutes at p90 does not split it.
+
 ## Required check
 
-- One required job, `check`, built with `re-actors/alls-green` and `if: always()`. It needs every gate and product job.
+- One required job, `check`, built with `re-actors/alls-green` and `if: always()`. It needs every gate and product job, reports on every event and gets a per-event skip list.
+- A skip is a job-level `if:`. Never use `on.paths` for a required check.
 - Every gate is a job of `ci.yml`: the shared gates, the title check, dependency review and CodeQL. No gate runs as a workflow of its own.
 - No workflow-level `paths:` filter on a required workflow. A skipped workflow leaves its check pending and blocks the merge ([GitHub](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks#handling-skipped-but-required-checks)).
 
 ## Events
 
-- `ci.yml` runs on pushes to `main`, on pull requests when opened, reopened or synchronized, in the merge queue (`merge_group`), and weekly.
+- `ci.yml` runs on pull requests when opened, reopened or synchronized, in the merge queue (`merge_group`), and weekly. Pushes to `main` run only the release, publish and Pages jobs.
 - It does not run on `edited`. Bots and release-please edit pull request bodies, and each edit would rerun every job.
 - After a fix to a title or body, rerun the failed jobs. The title and body checks read the live pull request.
 - A pull request run cancels the older run of the same pull request. A run on `main` or `merge_group` never cancels. This holds for every workflow that runs on pull requests, CodeQL included.
 - Every workflow that defines a required check also runs on `merge_group`. The queue waits for a check that never reports.
 - A gate that needs a pull request (title, body, dependency review) skips on `merge_group`. A skipped job passes `check`.
-- A job that filters by changed files compares the merge group's base and head SHAs. A pull request's files come from the API.
+- A job that filters by changed files compares the merge group's base and head SHAs, so it covers every entry ahead. A pull request's files come from the API.
 - A concurrency group keeps `merge_group` and `pull_request` runs apart, and only a pull request run cancels. No pull request run cancels a merge group.
-- CodeQL runs on `merge_group` too. The light CI of a release pull request applies to its pull request run; its merge group runs full CI.
+- CodeQL runs on pull requests. The ruleset checks its results before a pull request enters the queue, and the rule does not apply to merge groups. The light CI of a release pull request applies to its pull request run; its merge group runs full CI.
 - The decision: [0026](decisions/0026-merge-queue.md).
+
+## Flaky tests
+
+- The queue retries a failing test once, never a whole run or job.
+- A quarantine list holds known flaky tests. They run but do not gate. Each entry has an issue and an expiry date, and the fix removes the entry.
+- A weekly run reports the tests that needed a retry.
 
 ## Lean runs
 
-Standard runners are free in public repositories ([billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)). The limits are wall time and 20 concurrent jobs per account on GitHub Free ([limits](https://docs.github.com/en/actions/reference/limits)).
+Standard runners are free in public repositories ([billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)). The limits are wall time and 20 concurrent jobs per organization on GitHub Free ([limits](https://docs.github.com/en/actions/reference/limits)).
 
 - A job that repeats another job's check is removed. A job that fails only when another job fails too is merged into it.
 - Checks that take seconds share one job. Each job pays for its own runner start.
@@ -60,8 +77,9 @@ Standard runners are free in public repositories ([billing](https://docs.github.
 ## Merging and releasing
 
 - `main` is the only long-lived branch and stays releasable. A red `main` is fixed before anything else merges.
-- Pull requests merge by squash only, through the merge queue ([0026](decisions/0026-merge-queue.md)). Titles follow Conventional Commits.
-- The default branch ruleset requires linear history, signed commits, resolved threads, `check`, CodeQL results and the merge queue. The queue uses squash, groups up to 5 and a 60-minute check timeout. The owner adds the queue rule to the ruleset; agents never change a ruleset.
+- Pull requests merge by squash only. Titles follow Conventional Commits.
+- A public organization repository merges through the merge queue ([0026](decisions/0026-merge-queue.md)). The queue uses squash, requires every entry to pass, groups 1 to 5, builds 2 at a time and times out checks after 60 minutes. A personal-account or private repository cannot use the queue on the Free plan and keeps auto-merge.
+- The default branch ruleset requires linear history, signed commits, resolved threads, `check` and CodeQL results, plus the queue where it exists. The owner turns the queue on with a script; agents never change a ruleset, a required check or a secret. The forge and the team own those, kept as code ([0030](decisions/0030-forge-and-factory.md)).
 - release-please opens one release pull request. Merging it releases. Titles, tags, names, notes and versions follow [0020](decisions/0020-release-process.md).
 - npm packages publish through trusted publishing with provenance.
 - A built plugin or action ships from a protected release ref, with an attestation that the publish step checks. See [0023](decisions/0023-release-refs.md).

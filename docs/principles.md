@@ -8,7 +8,7 @@ These rules decide how code is chosen, cut and layered. The goal is a stack that
 - **One pick per concern.** Each concern has one decision with its rejected options and their reasons. See [Stack](stack.md).
 - **The owner approves new kinds.** A new language, framework, build tool or runtime needs the owner's yes before the first line.
 - **Strict typing everywhere.** TypeScript strict, strict type checking in Python, warnings as errors in C++. Schemas, message ids and configuration are typed too.
-- **Full gates from the first commit.** Lint, types, tests, contract checks, CodeQL and dependency review run on every pull request. A release pull request that changes only versions skips tests and builds but keeps CodeQL ([0020](decisions/0020-release-process.md)). See [CI](ci.md).
+- **Full gates from the first commit.** Lint, types, tests, contract checks, CodeQL and dependency review run before a change reaches the default branch, in the pull request and the merge queue ([0027](decisions/0027-ci-in-layers.md)). A release pull request that changes only versions skips tests and builds but keeps CodeQL ([0020](decisions/0020-release-process.md)). See [CI](ci.md).
 - **Fix failures at the cause.** Nobody loosens, skips or disables a check to turn a build green.
 
 ## Reuse order

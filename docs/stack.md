@@ -26,14 +26,21 @@ One choice per concern. Each row links the decision that gives the reasons and t
 | Dev containers | In every repository except a zero-build one; Podman, digest-pinned, no host credentials | [0014](decisions/0014-dev-containers.md), [0019](decisions/0019-zero-build-repositories.md) |
 | Agent isolation | The container or VM is the boundary; no OS-level sandbox inside it | [0017](decisions/0017-agent-worker-isolation.md) |
 | CI | Shared workflows from LandinHaus/workflows, one required check, every gate a job of `ci.yml`; workflows for one organization stay in its `.github` | [0015](decisions/0015-shared-ci-workflows.md) |
+| CI layers | Pull request CI is fast and targeted; the merge queue runs the one full gate; the default branch only ships; schedules hold audits and slow suites | [0027](decisions/0027-ci-in-layers.md) |
 | CI operating systems | Linux on every pull request; Windows on the release pull request, or weekly where a repository has none; no macOS | [0018](decisions/0018-other-operating-systems-in-ci.md) |
 | Releases | release-please, one version per repository; release pull request `chore(main): release <repository> v<version>`, tag `v<version>`, release `<repository> v<version>` with one flat list of notes; light CI on a release pull request that changes only versions; a daily release pull request where `main` gets several merges a day | [0020](decisions/0020-release-process.md) |
 | Dependencies | A pinned, maintained package over our own code; Node.js built-ins first; release builds may bundle pinned packages, generated in CI only, with license texts and a manifest | [0022](decisions/0022-dependencies-and-release-bundles.md) |
 | Release refs | Built plugins and actions ship from a generated release branch or tag; `main` is source only; a ruleset and an attestation protect the ref | [0023](decisions/0023-release-refs.md) |
 | Autonomy | One level sets defaults; per-action settings override it; agents never change them | [0024](decisions/0024-autonomy-levels.md) |
 | Fork pull requests | Every fork pull request from an outside contributor waits for the owner's approval before any workflow runs; private repositories run none | [0025](decisions/0025-fork-pull-request-approval.md) |
-| Merge queue | Every default branch requires GitHub's merge queue: squash, groups of up to 5, 60-minute check timeout; every required workflow runs on `merge_group`; GitLab uses merge trains | [0026](decisions/0026-merge-queue.md) |
+| Merge queue | Every public organization repository requires GitHub's merge queue: squash, every entry must pass, groups of 1 to 5, 2 builds, 60-minute check timeout; personal-account and private repositories keep auto-merge; GitLab uses merge trains | [0026](decisions/0026-merge-queue.md) |
+| Stacked pull requests | GitHub's native stacks for three cases only, at most 3 parts; everything else is parallel pull requests plus the queue | [0028](decisions/0028-stacked-pull-requests.md) |
+| Bundled pull requests | A long list of open pull requests may become one integration pull request that keeps every review comment and closes every source issue | [0029](decisions/0029-bundling-pull-requests.md) |
+| Forge and factory | Protection, rulesets, required checks, secrets, environments, releases and access live in the forge as code; CedarLoom reads and respects them | [0030](decisions/0030-forge-and-factory.md) |
+| Shared machines | A worker stops only its own processes; a scheduled cleanup records each leftover as a mishap | [0031](decisions/0031-agents-on-a-shared-machine.md) |
+| CedarLoom flows | The plain flow is the default; critical work keeps the full flow | [0033](decisions/0033-cedarloom-flows.md) |
 | Docs sites | Docusaurus | [0016](decisions/0016-docusaurus.md) |
+| Docs per repository | Each repository keeps its docs, versioned with its releases; the docs hub links them with a product switcher | [0032](decisions/0032-docs-per-repository.md) |
 | READMEs and docs | README: what it is, install, quick start, docs link; everything else in the docs, which state what holds now | [0021](decisions/0021-lean-readmes.md) |
 
 Testing practice: [Testing](testing.md). CI practice: [CI](ci.md).
