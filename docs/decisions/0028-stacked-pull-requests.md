@@ -18,14 +18,14 @@ A ticket that waits on another ticket's open pull request sits idle until that p
 - A stack has at most 3 parts.
 - Everything else stays parallel pull requests plus the merge queue.
 - After a fix to a lower part, a script restacks the parts above with a signed local rebase. A conflict goes to an agent.
-- Each part closes only its own issue, with one `Closes` line for it.
+- Each part closes only its own issue, with one `Closes` line for it. GitHub links a part's keyword only once the part targets the default branch, so the merge step checks that the issue closed.
 - Each part is reviewed on its own diff.
 
 ## Consequences
 
-- A blocked ticket no longer waits for its blocker to merge.
+- A blocked ticket does not wait for its blocker to merge.
 - A stalled lower part blocks every part above it.
-- A stack branch is rebased, which differs from the rule that other branches are kept fresh by merging the default branch in.
+- A restack rewrites the branches of the parts above the fix.
 - A forge without native stacks gets the same shape by basing each pull request on the lower branch and retargeting it after the merge.
 
 ## Rejected

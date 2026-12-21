@@ -13,7 +13,7 @@ When many pull requests are open at once, each one waits for its turn in the que
 - When the list of open pull requests is long, they may be combined into one integration pull request.
 - It carries over every review comment of its sources, each answered or fixed.
 - It closes every issue its sources close: one `Closes` line per issue.
-- Before it is queued, a script compares those lines with the pull request's closing references. A missing issue is added first.
+- A script compares those lines with the pull request's closing references before it is queued. A missing issue is added first.
 
 ## Consequences
 

@@ -12,7 +12,6 @@ A full flow of plan, build, review and fix suits risky work. For a small, clear 
 
 - The plain flow is the default: ticket to agent to pull request, with no plan or review step. The pull request is still watched and fixed until it merges.
 - Critical work keeps the full flow ([Agents](../agents.md#risk-classes)).
-- A trigger that lets an agent pick the flow for a ticket is planned.
 
 ## Consequences
 

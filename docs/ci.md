@@ -4,11 +4,11 @@ Every repository has one required check, pins everything by SHA and calls the sh
 
 ## Layers
 
-Each event has one job ([0027](decisions/0027-ci-in-layers.md)):
+Each event has one purpose ([0027](decisions/0027-ci-in-layers.md)):
 
 - Pull request: fast and targeted. Lint, type check, tests of the affected areas, title, body, dependency review and CodeQL.
-- Merge queue: the one full gate. The type check is never skipped. Tests run for every area the group changes, on every supported Node.js version, plus build, pack and contract.
-- Default branch: ships only. Release, publish and Pages. It does not repeat the queue's gate.
+- Merge queue: the one full gate. The type check is never skipped. Tests run for every area the group changes, on every supported runtime version, plus build, pack and contract.
+- Default branch: ships. Release, publish and Pages, plus the CodeQL baseline. Where a queue tested the merge, the push run does not repeat its gate. A repository without a queue runs the full gate on the push, because nothing else tested the merged tree.
 - Schedule: audits and slow suites, such as extra browsers and platforms.
 - A repository whose full CI takes under 10 minutes at p90 does not split it.
 
@@ -21,7 +21,7 @@ Each event has one job ([0027](decisions/0027-ci-in-layers.md)):
 
 ## Events
 
-- `ci.yml` runs on pull requests when opened, reopened or synchronized, in the merge queue (`merge_group`), and weekly. Pushes to `main` run only the release, publish and Pages jobs.
+- `ci.yml` runs on pull requests when opened, reopened or synchronized, in the merge queue (`merge_group`), and weekly. Where a queue exists, a push to `main` runs the release, publish and Pages jobs and CodeQL, not the full gate.
 - It does not run on `edited`. Bots and release-please edit pull request bodies, and each edit would rerun every job.
 - After a fix to a title or body, rerun the failed jobs. The title and body checks read the live pull request.
 - A pull request run cancels the older run of the same pull request. A run on `main` or `merge_group` never cancels. This holds for every workflow that runs on pull requests, CodeQL included.
@@ -29,7 +29,7 @@ Each event has one job ([0027](decisions/0027-ci-in-layers.md)):
 - A gate that needs a pull request (title, body, dependency review) skips on `merge_group`. A skipped job passes `check`.
 - A job that filters by changed files compares the merge group's base and head SHAs, so it covers every entry ahead. A pull request's files come from the API.
 - A concurrency group keeps `merge_group` and `pull_request` runs apart, and only a pull request run cancels. No pull request run cancels a merge group.
-- CodeQL runs on pull requests. The ruleset checks its results before a pull request enters the queue, and the rule does not apply to merge groups. The light CI of a release pull request applies to its pull request run; its merge group runs full CI.
+- CodeQL runs on pull requests and on the default branch. The ruleset checks its results before a pull request enters the queue, and the rule does not apply to merge groups. The light CI of a release pull request applies to its pull request run; its merge group runs full CI.
 - The decision: [0026](decisions/0026-merge-queue.md).
 
 ## Flaky tests
@@ -40,7 +40,7 @@ Each event has one job ([0027](decisions/0027-ci-in-layers.md)):
 
 ## Lean runs
 
-Standard runners are free in public repositories ([billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)). The limits are wall time and 20 concurrent jobs per organization on GitHub Free ([limits](https://docs.github.com/en/actions/reference/limits)).
+Standard runners are free in public repositories ([billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)). The limits are wall time and 20 concurrent jobs per account on GitHub Free ([limits](https://docs.github.com/en/actions/reference/limits)).
 
 - A job that repeats another job's check is removed. A job that fails only when another job fails too is merged into it.
 - Checks that take seconds share one job. Each job pays for its own runner start.
@@ -78,7 +78,7 @@ Standard runners are free in public repositories ([billing](https://docs.github.
 
 - `main` is the only long-lived branch and stays releasable. A red `main` is fixed before anything else merges.
 - Pull requests merge by squash only. Titles follow Conventional Commits.
-- A public organization repository merges through the merge queue ([0026](decisions/0026-merge-queue.md)). The queue uses squash, requires every entry to pass, groups 1 to 5, builds 2 at a time and times out checks after 60 minutes. A personal-account or private repository cannot use the queue on the Free plan and keeps auto-merge.
+- A public organization repository merges through the merge queue ([0026](decisions/0026-merge-queue.md)). The queue uses squash, requires every entry to pass, groups 1 to 5, builds 2 at a time and times out checks after 60 minutes. A personal-account repository cannot use the queue, and a private organization repository cannot on the Free plan. Both keep auto-merge.
 - The default branch ruleset requires linear history, signed commits, resolved threads, `check` and CodeQL results, plus the queue where it exists. The owner turns the queue on with a script; agents never change a ruleset, a required check or a secret. The forge and the team own those, kept as code ([0030](decisions/0030-forge-and-factory.md)).
 - release-please opens one release pull request. Merging it releases. Titles, tags, names, notes and versions follow [0020](decisions/0020-release-process.md).
 - npm packages publish through trusted publishing with provenance.

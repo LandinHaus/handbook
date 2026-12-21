@@ -1,6 +1,6 @@
 # Agents
 
-Coding agents build, a fresh agent reviews, and someone other than the author merges. The one exception is listed under [Merging](#merging). Anything a deterministic script can do is a script, not a model step. Models judge and write.
+Coding agents build, and someone other than the author merges. Where a flow has a review, a fresh agent does it. The one exception is listed under [Merging](#merging). Anything a deterministic script can do is a script, not a model step. Models judge and write.
 
 ## AGENTS.md layout
 
@@ -32,7 +32,7 @@ The worst outcome of a wrong change sets the care it gets.
 
 - The plain flow is the default: ticket to agent to pull request, with no plan or review step. The pull request is still watched and fixed until it merges.
 - Critical work keeps the full flow: plan, build, review, fix.
-- A trigger that lets an agent pick the flow is planned. See [0033](decisions/0033-cedarloom-flows.md).
+- See [0033](decisions/0033-cedarloom-flows.md).
 
 ## Specs
 
@@ -79,13 +79,14 @@ A spec stays under 200 words.
 
 ## Stacks and bundles
 
-- A pull request stacks on another only in three cases: a ticket whose one blocker already has an open pull request, a large ticket split into sequential parts, an ordered refactor series. A stack has at most 3 parts, uses GitHub's native stacks and opens ready for review. A script restacks after a fix, with a signed local rebase. Each part closes only its own issue. Everything else stays parallel pull requests plus the queue. See [0028](decisions/0028-stacked-pull-requests.md).
+- A pull request stacks on another in three cases only: a ticket whose one blocker has an open pull request, a large ticket split into sequential parts, an ordered refactor series.
+- A stack has at most 3 parts, uses GitHub's native stacks and opens ready for review. A script restacks after a fix with a signed local rebase. Each part closes only its own issue. Everything else stays parallel pull requests plus the queue. See [0028](decisions/0028-stacked-pull-requests.md).
 - When the list of open pull requests is long, they may be combined into one integration pull request. It carries every review comment over and closes every issue its sources close, one `Closes` line per issue, checked against the pull request's closing references. See [0029](decisions/0029-bundling-pull-requests.md).
 
 ## Merging
 
 - The author never merges its own pull request.
-- A non-author merges through one script, pinned to the reviewed head SHA (`--match-head-commit`). The script adds the pull request to the merge queue instead of merging it ([0026](decisions/0026-merge-queue.md)).
+- A non-author merges through one script, pinned to the head SHA it checked (`--match-head-commit`). Where a queue exists, the script adds the pull request to it instead of merging ([0026](decisions/0026-merge-queue.md)). Elsewhere it turns on auto-merge.
 - Before queuing a pull request, the script confirms: checks green on that SHA, threads resolved, not a draft, no owner-only paths.
 - Exception: Dependabot pin updates of the shared workflows enter the merge queue through auto-merge once `check` is green. See [0015](decisions/0015-shared-ci-workflows.md).
 - After every merge, read the CI result on `main`. A red `main` pauses all merges.
