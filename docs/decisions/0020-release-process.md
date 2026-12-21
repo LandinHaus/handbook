@@ -50,7 +50,7 @@ Every repository that releases runs release-please. A reader should tell the pro
 - A release of one package of a repository releases every package of it, unchanged ones included.
 - release-please rewrites the release pull request when its notes change, at each push or at the daily refresh. The light run keeps each rewrite cheap: it runs the gates, CodeQL and the release-only jobs, not full CI.
 - With the daily refresh, a merged change reaches the release pull request up to a day later. A manual run of the release workflow refreshes it at once.
-- A version-only change reaches the tag without the tests the light run skips. A test that breaks on the new version shows only on `main`, after the tag.
+- A version-only change reaches the tag without the tests the light run skips. A test that breaks on the new version shows in the merge group of the release pull request, which runs full CI, or on `main` where no queue exists.
 - Each workflow with heavy jobs calls `release-pr.yml` once and gates those jobs. Its required jobs skip only by `if`, never by a path filter.
 
 ## Rejected

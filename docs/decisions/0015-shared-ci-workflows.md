@@ -15,7 +15,7 @@ Many repositories need the same gates, scanning and publishing. Copies of the sa
 - Callers pin each workflow by full commit SHA from an immutable release, with the version as a comment.
 - Dependabot opens pin updates after a 3-day cooldown.
 - Each repository has one required check, `check`. Every gate is a job of `ci.yml`. See [CI](../ci.md).
-- Merges go through the merge queue ([0026](0026-merge-queue.md)). The push run on `main` checks the merged tree.
+- Merges go through the merge queue where it exists ([0026](0026-merge-queue.md)). The queue runs the full gate and `main` only ships ([0027](0027-ci-in-layers.md)).
 - A gate stays only when it catches a fault no other job catches, or the owner requires it. The gates are zizmor, actionlint and the em dash and emoji check in one job, dependency review, the pull request title and CodeQL. Jobs that need a pull request do not start on other events.
 - Focused and skipped tests fail the test framework's lint rules in each repository's own linter (`no-focused-tests` and `no-skipped-tests`, or Biome's `noFocusedTests` and `noSkippedTests`).
 - release-please opens one release pull request through a GitHub App token. npm packages publish through trusted publishing with provenance, with no token.
