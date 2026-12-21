@@ -74,9 +74,9 @@ A spec stays under 200 words.
 ## Merging
 
 - The author never merges its own pull request.
-- A non-author merges through one script, pinned to the reviewed head SHA (`--match-head-commit`).
-- Before it merges, the script confirms: checks green on that SHA, threads resolved, not a draft, no owner-only paths.
-- Exception: Dependabot pin updates of the shared workflows merge through auto-merge once `check` is green. See [0015](decisions/0015-shared-ci-workflows.md).
+- A non-author merges through one script, pinned to the reviewed head SHA (`--match-head-commit`). The script adds the pull request to the merge queue instead of merging it ([0026](decisions/0026-merge-queue.md)).
+- Before queuing a pull request, the script confirms: checks green on that SHA, threads resolved, not a draft, no owner-only paths.
+- Exception: Dependabot pin updates of the shared workflows enter the merge queue through auto-merge once `check` is green. See [0015](decisions/0015-shared-ci-workflows.md).
 - After every merge, read the CI result on `main`. A red `main` pauses all merges.
 
 ## Change budget
