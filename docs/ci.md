@@ -10,12 +10,16 @@ Every repository has one required check, pins everything by SHA and calls the sh
 
 ## Events
 
-- `ci.yml` runs on pushes to `main`, on pull requests when opened, reopened or synchronized, and weekly.
+- `ci.yml` runs on pushes to `main`, on pull requests when opened, reopened or synchronized, in the merge queue (`merge_group`), and weekly.
 - It does not run on `edited`. Bots and release-please edit pull request bodies, and each edit would rerun every job.
 - After a fix to a title or body, rerun the failed jobs. The title and body checks read the live pull request.
-- A pull request run cancels the older run of the same pull request. A run on `main` never cancels. This holds for every workflow that runs on pull requests, CodeQL included.
-- There is no merge queue. With one maintainer it adds a full run to every merge, and the push run on `main` catches a conflict between merges.
-- The `merge_group` trigger stays, so a merge queue needs no workflow change.
+- A pull request run cancels the older run of the same pull request. A run on `main` or `merge_group` never cancels. This holds for every workflow that runs on pull requests, CodeQL included.
+- Every workflow that defines a required check also runs on `merge_group`. The queue waits for a check that never reports.
+- A gate that needs a pull request (title, body, dependency review) skips on `merge_group`. A skipped job passes `check`.
+- A job that filters by changed files compares the merge group's base and head SHAs. A pull request's files come from the API.
+- A concurrency group keeps `merge_group` and `pull_request` runs apart, and only a pull request run cancels. No pull request run cancels a merge group.
+- CodeQL runs on `merge_group` too. The light CI of a release pull request applies to its pull request run; its merge group runs full CI.
+- The decision: [0026](decisions/0026-merge-queue.md).
 
 ## Lean runs
 
@@ -56,8 +60,8 @@ Standard runners are free in public repositories ([billing](https://docs.github.
 ## Merging and releasing
 
 - `main` is the only long-lived branch and stays releasable. A red `main` is fixed before anything else merges.
-- Pull requests merge by squash only. Titles follow Conventional Commits.
-- The default branch ruleset requires linear history, signed commits, resolved threads, `check` and CodeQL results.
+- Pull requests merge by squash only, through the merge queue ([0026](decisions/0026-merge-queue.md)). Titles follow Conventional Commits.
+- The default branch ruleset requires linear history, signed commits, resolved threads, `check`, CodeQL results and the merge queue. The queue uses squash, groups up to 5 and a 60-minute check timeout. The owner adds the queue rule to the ruleset; agents never change a ruleset.
 - release-please opens one release pull request. Merging it releases. Titles, tags, names, notes and versions follow [0020](decisions/0020-release-process.md).
 - npm packages publish through trusted publishing with provenance.
 - A built plugin or action ships from a protected release ref, with an attestation that the publish step checks. See [0023](decisions/0023-release-refs.md).
