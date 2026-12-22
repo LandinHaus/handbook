@@ -2,7 +2,7 @@
 name: ${PROJECT}
 services:
   app:
-    # node:26.13.0-bookworm-slim, pinned by digest. Its user node (uid 1000) runs the commands.
+    # The Node.js bookworm-slim image, pinned by digest. Its user node (uid 1000) runs the commands.
     image: docker.io/library/node:26.15.0-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f
     user: node
     # rootless podman: map the host user to the container user node (uid 1000) so the bind mount is writable
