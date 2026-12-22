@@ -1,10 +1,19 @@
 # AGENTS.md
 
-This repository is Markdown only. It has no build and no tests.
+This repository holds the handbook in Markdown, plus workflow, Dependabot and dev container configuration. It has no build and no tests.
 
 ## Commands
 
-None. CI runs the shared gates of [LandinHaus/workflows](https://github.com/LandinHaus/workflows). They run actionlint and zizmor on the workflows, an em dash and emoji scan on the text, dependency review and CodeQL. They also check the pull request title against Conventional Commits.
+Run these locally:
+
+- `actionlint` checks the workflows.
+- `typos` checks spelling. CI does not run it.
+
+CI runs:
+
+- The shared gates of [LandinHaus/workflows](https://github.com/LandinHaus/workflows): actionlint and zizmor on the workflows.
+- The same gates: an em dash and emoji scan on the text, dependency review and the pull request title (Conventional Commits).
+- The CodeQL job of [ci.yml](.github/workflows/ci.yml) on the workflows.
 
 ## Before you push
 
@@ -43,3 +52,18 @@ This repository is public. Every sentence follows these rules:
 - One topic per sentence, at most 25 words. Active voice.
 - No em dashes, emojis or hedges. US English.
 - Keep pages short. Link another page instead of repeating it.
+
+## Every change considers
+
+- Scope: the handbook states what every repository shares. A rule for one repository belongs in that repository.
+- First-class target: the text on github.com, read by people and agents. Relative links resolve there.
+- Links: a renamed or removed page or heading breaks links. Search for its name.
+- A workflow change waits for the owner's merge ([0015](docs/decisions/0015-shared-ci-workflows.md)).
+
+## Pointers
+
+- [Docs index](docs/README.md): every page of the handbook.
+- [Principles](docs/principles.md): how code is chosen, cut and layered.
+- [Testing](docs/testing.md): when to write a test.
+- [CI](docs/ci.md): the required check, pins and gates.
+- [Agents](docs/agents.md): the `AGENTS.md` layout, risk classes and flows.

@@ -41,5 +41,5 @@ Many repositories need the same gates, scanning and publishing. Copies of the sa
 - Changesets: it works from changeset files, not from Conventional Commits.
 - semantic-release: no release pull request to hold a release.
 - CodeQL default setup: no manual build for compiled languages.
-- typos and a tests guard as gates: typos only produced false positives, and a tests guard blocks deleting test files, which works against pruning tests that catch nothing.
+- typos and a tests guard as gates: typos only produced false positives. A tests guard blocks deleting test files, which works against pruning tests that catch nothing.
 - A permissive-only allow-list: it blocks MPL-2.0 and LGPL dependencies such as axe-core and sharp.
