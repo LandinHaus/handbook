@@ -14,6 +14,7 @@ CI runs:
 - The shared gates of [LandinHaus/workflows](https://github.com/LandinHaus/workflows): actionlint and zizmor on the workflows.
 - The same gates: an em dash and emoji scan on the text, dependency review and the pull request title (Conventional Commits).
 - The CodeQL job of [ci.yml](.github/workflows/ci.yml) on the workflows.
+- [Scorecard](.github/workflows/scorecard.yml), weekly and on ruleset changes.
 
 ## Before you push
 
@@ -58,7 +59,7 @@ This repository is public. Every sentence follows these rules:
 - Scope: the handbook states what every repository shares. A rule for one repository belongs in that repository.
 - First-class target: the text on github.com, read by people and agents. Relative links resolve there.
 - Links: a renamed or removed page or heading breaks links. Search for its name.
-- A workflow change waits for the owner's merge ([0015](docs/decisions/0015-shared-ci-workflows.md)).
+- A workflow change waits for the owner's merge. Dependabot pin updates of the shared workflows do not ([0015](docs/decisions/0015-shared-ci-workflows.md)).
 
 ## Pointers
 

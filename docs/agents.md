@@ -79,7 +79,10 @@ A spec stays under 200 words.
 
 ## Stacks and bundles
 
-- A pull request stacks on another in three cases only. They are a ticket whose one blocker has an open pull request, a large ticket split into sequential parts, an ordered refactor series.
+- A pull request stacks on another in three cases only:
+  - a ticket whose one blocker has an open pull request;
+  - a large ticket split into sequential parts;
+  - an ordered refactor series.
 - A stack has at most 3 parts, uses GitHub's native stacks and opens ready for review. A script restacks after a fix with a signed local rebase. Each part closes only its own issue. Everything else stays parallel pull requests plus the queue. See [0028](decisions/0028-stacked-pull-requests.md).
 - When the list of open pull requests is long, they may be combined into one integration pull request. It carries every review comment over and closes every issue its sources close, one `Closes` line per issue, checked against the pull request's closing references. See [0029](decisions/0029-bundling-pull-requests.md).
 
