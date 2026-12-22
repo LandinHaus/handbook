@@ -14,7 +14,7 @@ CI runs:
 - The shared gates of [LandinHaus/workflows](https://github.com/LandinHaus/workflows): actionlint and zizmor on the workflows.
 - The same gates: an em dash and emoji scan on the text, dependency review and the pull request title (Conventional Commits).
 - The CodeQL job of [ci.yml](.github/workflows/ci.yml) on the workflows.
-- [Scorecard](.github/workflows/scorecard.yml), weekly and on ruleset changes.
+- [Scorecard](.github/workflows/scorecard.yml), weekly and on branch protection rule changes.
 
 ## Before you push
 
