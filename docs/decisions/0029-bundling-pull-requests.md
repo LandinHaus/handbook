@@ -6,7 +6,7 @@ Accepted.
 
 ## Context
 
-When many pull requests are open at once, each one waits for its turn in the queue and every merge moves the base under the rest. Combining a long list into one integration pull request clears it in one run. The risk is losing review comments or leaving an issue open.
+When many pull requests are open at once, each one waits for its turn in the queue. Every merge moves the base under the rest. Combining a long list into one integration pull request clears it in one run. The risk is losing review comments or leaving an issue open.
 
 ## Decision
 

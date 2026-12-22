@@ -36,7 +36,7 @@ GitHub offers the queue only in public repositories of an organization, unless t
 
 - Merging one by one with a branch update first: each merge reruns every other ready pull request.
 - A queue only in busy repositories: one rule for every eligible repository is simpler to check and to explain.
-- Auto-merge instead of a queue where a queue exists: it merges each pull request on its own branch tip, without testing it on top of the default branch.
+- Auto-merge instead of a queue where a queue exists: it merges each pull request on its own branch tip. It does not test it on top of the default branch.
 - Checking only the group head (`HEADGREEN`): a failed entry could still land.
 - Build concurrency above 2 on the Free plan: the job limit would hold the extra builds anyway.
 - A paid plan only to get the queue in private repositories: the owner's choice, not a default.
