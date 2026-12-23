@@ -1,9 +1,5 @@
 # 0015 Shared CI workflows
 
-## Status
-
-Accepted.
-
 ## Context
 
 Many repositories need the same gates, scanning and publishing. Copies of the same workflow drift apart. A shared workflow that changes under its callers is a supply-chain risk.
@@ -15,19 +11,18 @@ Many repositories need the same gates, scanning and publishing. Copies of the sa
 - Callers pin each workflow by full commit SHA from an immutable release, with the version as a comment.
 - Dependabot opens pin updates after a 3-day cooldown.
 - Each repository has one required check, `check`. Every gate is a job of `ci.yml`. See [CI](../ci.md).
-- Merges go through the merge queue where it exists ([0026](0026-merge-queue.md)). The queue runs the full gate and `main` only ships ([0027](0027-ci-in-layers.md)).
-- A gate stays only when it catches a fault no other job catches, or the owner requires it. The gates are zizmor, actionlint and the em dash and emoji check in one job, dependency review, the pull request title and CodeQL. Jobs that need a pull request do not start on other events.
-- Focused and skipped tests fail the test framework's lint rules in each repository's own linter (`no-focused-tests` and `no-skipped-tests`, or Biome's `noFocusedTests` and `noSkippedTests`).
+- A gate stays only when it catches a fault no other job catches, or the owner requires it. The [CI conventions](https://github.com/LandinHaus/workflows/blob/main/docs/ci-conventions.md#what-runs-and-why) list the gates with their reasons.
+- Focused and skipped tests fail the linter: `no-focused-tests` and `no-disabled-tests` in Oxlint.
 - release-please opens one release pull request through a GitHub App token. npm packages publish through trusted publishing with provenance, with no token.
 - CodeQL runs in advanced setup. Dependency review fails on high severity and on a license outside the allow-list.
 - The allow-list holds permissive licenses, the font license OFL-1.1, MPL-2.0 and LGPL. A repository adds GPL or AGPL only on purpose.
-- Agents change workflow files only in a pull request. Every such pull request waits for the owner's merge.
-- One exception: Dependabot pin updates of the shared workflows merge through auto-merge once `check` is green. Nobody else reviews them.
+- Agents change workflow files only in a pull request. In LandinHaus/workflows it waits for the owner's merge, because every repository runs what it releases. Any other repository names the paths that wait.
+- Dependabot pin updates of the shared workflows merge through auto-merge once `check` is green. Nobody else reviews them.
 
 ## Consequences
 
 - A CI fix is made once and reaches every caller as a pin update.
-- A compromised release reaches every caller after the cooldown. Immutable releases, SHA pins, zizmor and the owner's merge of every workflow change limit that risk.
+- A compromised release reaches every caller after the cooldown. Immutable releases, SHA pins, zizmor and the owner's merge of every change to the shared workflows limit that risk.
 
 ## Rejected
 

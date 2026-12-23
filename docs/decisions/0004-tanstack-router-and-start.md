@@ -1,9 +1,5 @@
 # 0004 TanStack Router and Start
 
-## Status
-
-Accepted.
-
 ## Context
 
 The web apps deploy as static sites under a base path and prerender their main pages. Some tools are one large interactive tree.

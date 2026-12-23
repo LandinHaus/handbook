@@ -1,9 +1,5 @@
 # 0007 Fastify and zod
 
-## Status
-
-Accepted.
-
 ## Context
 
 Servers expose JSON over HTTP to web apps and other clients. The contract must be typed in code, published as OpenAPI, and checked for breaking changes.

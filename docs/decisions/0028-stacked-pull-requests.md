@@ -1,9 +1,5 @@
 # 0028 Stacked pull requests
 
-## Status
-
-Accepted.
-
 ## Context
 
 A ticket that waits on another ticket's open pull request sits idle until that pull request merges. GitHub's native stacks let the second pull request build on the first, and they work with the merge queue ([GitHub](https://docs.github.com/en/pull-requests/reference/stacked-pull-requests)). Stacks also cost restacks after a fix and a failed part takes every part above it out of the queue. Independent work gains nothing from them.

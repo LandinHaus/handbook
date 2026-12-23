@@ -1,9 +1,5 @@
 # 0013 Python: ruff and basedpyright
 
-## Status
-
-Accepted.
-
 ## Context
 
 CAD, simulation and data repositories use Python. Strict typing and simplicity limits apply there as in TypeScript.
@@ -16,7 +12,7 @@ CAD, simulation and data repositories use Python. Strict typing and simplicity l
 - Preview rules join only by exact code.
 - basedpyright checks types in `recommended` mode, with no baseline file.
 - ruff is pinned to an exact version.
-- pytest runs the tests, with the coverage floors of [Testing](../testing.md#coverage).
+- pytest runs the tests.
 
 ## Consequences
 
