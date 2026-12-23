@@ -1,9 +1,5 @@
 # 0005 Mantine and Lucide
 
-## Status
-
-Accepted.
-
 ## Context
 
 Several React apps need one component kit with a theme, forms, dates and tables. Non-React surfaces, such as Docusaurus sites and plain browser scripts, share the same colors and spacing.

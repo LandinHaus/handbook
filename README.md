@@ -9,7 +9,7 @@ Link the handbook from the Pointers section of the repository's `AGENTS.md`:
 ```markdown
 ## Pointers
 
-- [Handbook](https://github.com/LandinHaus/handbook): principles, stack decisions, testing, CI and agent practices.
+- Handbook: read the page your change touches: [testing](https://github.com/LandinHaus/handbook/blob/main/docs/testing.md), [CI](https://github.com/LandinHaus/handbook/blob/main/docs/ci.md), [principles](https://github.com/LandinHaus/handbook/blob/main/docs/principles.md), [stack](https://github.com/LandinHaus/handbook/blob/main/docs/stack.md) or [agents](https://github.com/LandinHaus/handbook/blob/main/docs/agents.md).
 ```
 
 ## Docs

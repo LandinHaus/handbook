@@ -1,9 +1,5 @@
 # 0001 TypeScript on Node.js
 
-## Status
-
-Accepted.
-
 ## Context
 
 The logic packages, servers, CLIs and web apps share one language. One maintainer runs CI for several repositories. Each extra runtime line multiplies that matrix.
@@ -11,13 +7,13 @@ The logic packages, servers, CLIs and web apps share one language. One maintaine
 ## Decision
 
 - TypeScript strict is the only language for JavaScript-platform code. Sources are ESM only.
-- The base `tsconfig` adds `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `verbatimModuleSyntax` and `erasableSyntaxOnly`.
+- Every `tsconfig` passes `tsconfig-standard` of [LandinHaus/workflows](https://github.com/LandinHaus/workflows), which holds the required strict flags, and sets `exactOptionalPropertyTypes`. Code that Node.js runs directly also sets `erasableSyntaxOnly`, `verbatimModuleSyntax` and `rewriteRelativeImportExtensions`.
 - Everything builds, tests and runs on the newest Node.js LTS line, now 26.
 - A package that runs on its users' machines, such as a CLI or a plugin, supports every Node.js LTS line its users' tools still support. Its `engines.node` states that range, and CI tests its oldest and newest line.
 - Every other package states `>=26` in `engines.node`.
 - Node strips types in development and tests. Published packages ship `tsc` output.
-- Each library builds with plain `tsc`. Logic packages set `isolatedDeclarations`.
-- Published packages pass publint and Are The Types Wrong, and commit an API Extractor report.
+- Each library builds with plain `tsc`.
+- Published packages pass publint and Are The Types Wrong.
 
 ## Consequences
 

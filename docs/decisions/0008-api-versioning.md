@@ -1,9 +1,5 @@
 # 0008 API versioning and deprecation
 
-## Status
-
-Accepted.
-
 ## Context
 
 Outside clients depend on a public API. They need warning before a field or route goes away, and CI must catch a breaking change nobody announced.

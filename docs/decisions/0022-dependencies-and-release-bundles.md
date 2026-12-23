@@ -1,9 +1,5 @@
 # 0022 Dependencies and release bundles
 
-## Status
-
-Accepted.
-
 ## Context
 
 Own code for a solved problem, such as CPU and memory readings for PC monitoring, needs tests and upkeep that a maintained package already has. A shipped plugin or action also needs its dependencies inside the artifact. A copy of a package's code, made by hand or committed, drifts from upstream and escapes dependency review.

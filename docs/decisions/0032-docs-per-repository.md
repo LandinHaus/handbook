@@ -1,9 +1,5 @@
 # 0032 Docs per repository
 
-## Status
-
-Accepted.
-
 ## Context
 
 A product's docs must match the version a user installed. One shared docs site for all products drifts from each release.

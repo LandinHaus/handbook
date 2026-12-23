@@ -1,9 +1,5 @@
 # 0030 What the forge owns
 
-## Status
-
-Accepted.
-
 ## Context
 
 A software factory such as CedarLoom builds, reviews and merges changes. Branch protection, secrets and access decide what is allowed at all. If the same tool sets and follows those rules, a mistake in the tool can widen its own rights.

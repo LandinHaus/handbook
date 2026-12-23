@@ -1,16 +1,12 @@
 # 0006 Lingui
 
-## Status
-
-Accepted.
-
 ## Context
 
-Every app ships English first and adds languages later. UI, CLI and server messages share one library. A copy edit to the English text must not lose a translation.
+Every app ships English first and adds languages later. A copy edit to the English text must not lose a translation.
 
 ## Decision
 
-- Lingui handles every message in UI, CLI and server code.
+- Lingui handles every message in UI and server code. A CLI uses plain English strings until it gets a second language.
 - Every message has an explicit `id` and its English `message` beside it in the code.
 - Catalogs are PO files, one per language, changed through pull requests.
 - ICU MessageFormat is the only message syntax.
@@ -22,7 +18,7 @@ Every app ships English first and adds languages later. UI, CLI and server messa
 
 - A translator sees stable ids and the English source in standard PO tooling.
 - Logic packages hold no user-facing text.
-- Plugin catalogs loaded at run time and CLI catalogs built without the Vite macro need their own wiring.
+- Plugin catalogs loaded at run time need their own wiring.
 
 ## Rejected
 

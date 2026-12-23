@@ -1,9 +1,5 @@
 # 0023 Release refs
 
-## Status
-
-Accepted.
-
 ## Context
 
 A plugin or action that runs from git needs its built files at the ref a consumer pins. A build committed to `main` buries source changes in generated diffs. A ref that anyone can move lets a consumer's pin change under it.

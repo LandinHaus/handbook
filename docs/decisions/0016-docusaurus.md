@@ -1,9 +1,5 @@
 # 0016 Docusaurus
 
-## Status
-
-Accepted.
-
 ## Context
 
 Projects publish documentation sites with guides, API reference and search. The sites deploy as static files and build without network access.
@@ -15,7 +11,7 @@ Projects publish documentation sites with guides, API reference and search. The 
 - Code examples are real `.ts` files that CI type-checks and runs.
 - KaTeX renders math with `strict: "error"`, and the build fails on a render error.
 - Pagefind provides search, built with the site.
-- The navbar shows the repository link with star and fork counts, read once at build time.
+- The navbar shows the repository link with star and fork counts, read once at build time. A build without network access leaves them out.
 
 ## Consequences
 

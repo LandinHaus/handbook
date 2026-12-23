@@ -1,9 +1,5 @@
 # 0002 pnpm workspaces
 
-## Status
-
-Accepted.
-
 ## Context
 
 Monorepos hold many packages. They need one version per dependency, a build order that follows the package graph, and runs that touch only changed packages.
@@ -18,7 +14,7 @@ Monorepos hold many packages. They need one version per dependency, a build orde
 - `packageManager` in the root `package.json` pins the exact pnpm version. It is the single source, and CI reads it.
 - A separate installer lock, such as one for the dev container, pins the same version.
 - pnpm's own recursive run is the task runner. Every package uses the same script names: `build`, `typecheck`, `lint`, `test`.
-- Pull requests run only changed packages and their dependents: `pnpm --filter "...[origin/main]"`.
+- Pull requests run only changed packages and their dependents ([CI](../ci.md#affected-only-builds)).
 
 ## Consequences
 

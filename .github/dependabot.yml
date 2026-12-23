@@ -15,11 +15,3 @@ updates:
       workflows: { patterns: ['LandinHaus/workflows*'], update-types: [minor, patch] }
       actions: { patterns: ['*'], update-types: [minor, patch] }
       actions-security: { applies-to: security-updates, patterns: ['*'], update-types: [minor, patch] }
-  # The Node.js image of the dev container.
-  - package-ecosystem: docker-compose
-    directory: /.devcontainer
-    schedule: { interval: weekly }
-    cooldown: { default-days: 3 }
-    commit-message: { prefix: chore, include: scope }
-    groups:
-      docker: { patterns: ['*'], update-types: [minor, patch] }

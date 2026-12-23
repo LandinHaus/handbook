@@ -1,9 +1,5 @@
 # 0026 Merge queue
 
-## Status
-
-Accepted.
-
 ## Context
 
 When many pull requests are ready at once, merging one by one forces branch updates and fresh CI runs. Each merge waits on the last and reruns the checks of every other ready pull request. A merge queue tests ready pull requests together on top of the default branch, so nothing waits on an update.
@@ -14,10 +10,9 @@ GitHub offers the queue only in public repositories of an organization, unless t
 
 - The default branch of every public repository of an organization requires GitHub's merge queue in its default-branch ruleset.
 - Queue settings: squash merges, every entry must pass (`ALLGREEN`), groups of 1 to 5, build concurrency 2, a 60-minute check timeout.
-- Build concurrency stays at 2 because a CI run of a large repository starts about 20 jobs. More builds would ask for more jobs than the Free plan runs at once.
-- A personal-account repository and a private repository keep auto-merge: it merges on `check` once the pull request is ready.
+- A public personal-account repository keeps auto-merge on `check`.
+- A private repository on the Free plan has no ruleset, so nothing there blocks a red merge. The merge script confirms green checks and merges the head SHA it checked.
 - A merge adds a ready pull request to the queue instead of merging it. The queue merges a group once its checks pass on top of the default branch. Each pull request still closes its own issues.
-- Every workflow that defines a required check also runs on `merge_group`. See [CI](../ci.md#events).
 - The owner turns the queue on with a script that adds the rule to the ruleset. Agents never change a ruleset.
 - The merge script and CedarLoom add the pull request to the queue and follow it until it merges. They never merge directly where a queue is required.
 - If the queue removes the pull request, they treat it as a failed check and report the reason.
@@ -26,11 +21,11 @@ GitHub offers the queue only in public repositories of an organization, unless t
 ## Consequences
 
 - A repository whose workflow lacks `merge_group` never reports its check, so the queue times out after 60 minutes and drops every queued pull request. The workflow change comes before the ruleset rule.
-- A pull request needs no branch update before it merges, and a burst of ready pull requests costs one run per group.
+- A pull request needs no branch update before it merges. Each queued pull request still gets a full run of its own ([GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue)).
 - A merge takes as long as a group's checks. The 60-minute timeout bounds a check that never reports.
 - Every commit on the default branch passed on its own, so bisect stays clean.
 - The ruleset holds the queue, so a repository without a default-branch ruleset has none.
-- A repository that cannot use the queue merges on a branch tip that was not tested on top of the default branch. Its push run on the default branch runs the full gate ([0027](0027-ci-in-layers.md)).
+- A repository that cannot use the queue merges on a branch tip that was not tested on top of the default branch. Its pull request runs the full gate ([0027](0027-ci-in-layers.md)).
 
 ## Rejected
 

@@ -1,9 +1,5 @@
 # 0012 Oxlint and Biome
 
-## Status
-
-Accepted.
-
 ## Context
 
 The linter must run type-aware rules on the current TypeScript. The formatter must cover every file type. Simple code stays simple only when limits hold from the first commit.

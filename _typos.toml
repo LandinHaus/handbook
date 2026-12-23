@@ -1,5 +1,0 @@
-[default]
-locale = "en-us"
-
-[default.extend-words]
-axe = "axe" # axe-core, the accessibility checker

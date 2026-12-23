@@ -1,9 +1,5 @@
 # 0010 Local-first web apps
 
-## Status
-
-Accepted.
-
 ## Context
 
 The web apps need no account and no server to work. A server that stores personal data brings accounts, authentication, backups and data-protection duties. No feature of these apps needs data on several devices.
