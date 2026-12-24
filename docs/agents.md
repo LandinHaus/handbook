@@ -70,7 +70,6 @@ Each issue an agent builds fills in the [work item template](https://github.com/
 - Someone else merges through one script, pinned to the head SHA it checked (`--match-head-commit`). Where a queue exists, the script adds the pull request to it ([0026](decisions/0026-merge-queue.md)).
 - The script checks what no ruleset checks: no owner-only path changed. Without a ruleset it also confirms green checks and resolved threads.
 - Where a queue exists, never merge `main` into a green pull request. It loses its checks, and the queue tests the combination anyway.
-- Exception: Dependabot pin updates of the shared workflows enter the merge queue through auto-merge once `check` is green. See [0015](decisions/0015-shared-ci-workflows.md).
 - A red `main` is fixed before anything else merges. The fix starts at once, at any hour, follows the normal merge rules and needs no issue.
 
 ## Pull request size
