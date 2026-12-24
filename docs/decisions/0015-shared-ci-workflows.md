@@ -17,7 +17,7 @@ Many repositories need the same gates, scanning and publishing. Copies of the sa
 - CodeQL runs in advanced setup. Dependency review fails on high severity and on a license outside the allow-list.
 - The allow-list holds permissive licenses, the font license OFL-1.1, MPL-2.0 and LGPL. A repository adds GPL or AGPL only on purpose.
 - Agents change workflow files only in a pull request. In LandinHaus/workflows it waits for the owner's merge, because every repository runs what it releases. Any other repository names the paths that wait.
-- Dependabot pin updates of the shared workflows merge through auto-merge once `check` is green. Nobody else reviews them.
+- Dependabot pin updates of the shared workflows need no review. They merge like every other pull request once `check` is green.
 
 ## Consequences
 
@@ -27,6 +27,7 @@ Many repositories need the same gates, scanning and publishing. Copies of the sa
 ## Rejected
 
 - Tag or branch pins: tags move.
+- A workflow that merges pin updates by itself: its `GITHUB_TOKEN` cannot add a pull request to the merge queue.
 - Copied templates kept in sync by hand: they drift.
 - A gate as a workflow of its own: it starts a second run per push, and `check` cannot need it.
 - Each organization's `.github` repository hosting its own copy of a general workflow: the copies drift apart.
