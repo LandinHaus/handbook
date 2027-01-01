@@ -4,7 +4,7 @@ This repository holds the handbook in Markdown, plus workflow and Dependabot con
 
 ## Commands
 
-- `actionlint` checks the workflows. CI runs it too, with the other shared gates.
+- `actionlint` checks the workflows. CI runs it too, with the other shared gates. One of them fails on an em dash or an emoji ([ci.yml](.github/workflows/ci.yml)).
 
 ## Before you push
 
@@ -40,7 +40,7 @@ This repository is public. Every sentence follows these rules:
 
 - Open each page with the result.
 - One topic per sentence, at most 25 words. Active voice.
-- No em dashes, emojis or hedges. US English.
+- No hedges. US English.
 - Keep pages short. Link another page instead of repeating it.
 
 ## Every change considers
