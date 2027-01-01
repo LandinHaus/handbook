@@ -21,8 +21,9 @@ The worst outcome of a wrong change sets its class. The class picks the build mo
 
 | Class | What it covers |
 |---|---|
-| Routine | Local and easy to undo |
-| Elevated | Can break the build, the release path or another component; changes a dependency or behavior others rely on |
+| Low | Nothing runs differently: docs, comments, a test |
+| Medium | Behavior of one part changes, easy to undo |
+| High | Can break the build, the release path or another component; changes a dependency or behavior others rely on |
 | Critical | Security, access, secrets, input validation, data loss, money, harm; anything that cannot be undone, such as a publish or a migration |
 
 - Text that steers machines takes the class of what it controls.
